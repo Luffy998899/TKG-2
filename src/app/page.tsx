@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
-import { LightingHero } from '@/components/lighting/LightingHero';
+import { Journey } from '@/components/journey/Journey';
 import { DivisionGrid } from '@/components/DivisionGrid';
 import { TrustStrip } from '@/components/TrustStrip';
 import { AudiencePaths } from '@/components/AudiencePaths';
@@ -35,7 +35,7 @@ const trust = [
 export default function HomePage() {
   return (
     <>
-      <LightingHero home />
+      <Journey />
 
       {/* ------------------------------------------------------ trust strip */}
       <TrustStrip />

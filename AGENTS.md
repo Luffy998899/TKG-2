@@ -12,7 +12,7 @@ This repository belongs to the TKG-2-main project.
 
 ## Current agreed direction
 
-- Promote permanent outdoor lighting on the homepage while retaining security and the other divisions.
+- Preserve the original TKG homepage and its animated Journey landing experience. Promote permanent outdoor lighting within that experience and the divisions list; keep the dedicated lighting hero on /services/permanent-lighting. Do not replace the company landing page with a lighting-only hero.
 - Use TKG branding and TKG photographs. Confirmed lighting coverage: "Serving the Lower Mainland and the Fraser Valley."
 - Provide separate Customers and Leads workflows, editable partner vehicle listings and reusable service quotations.
 - Staff upload a house photo and mark rooflines in the dashboard; customers can change the marked lighting colours on their quotation.
