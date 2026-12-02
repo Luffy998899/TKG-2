@@ -34,6 +34,8 @@ export function Header() {
   // opens on the dark hero, and waiting for the observer's first callback
   // flashed a light header over it for a frame.
   const [overNight, setOverNight] = useState(startsDark(pathname));
+  // The homepage keeps its dark navigation even after leaving the photo hero.
+  const darkHeader = pathname === '/' || overNight;
   const servicesRef = useRef<HTMLDivElement>(null);
   const hoverAway = useRef<number>();
 
@@ -175,8 +177,8 @@ export function Header() {
       className={[
         'fixed inset-x-0 top-0 z-50',
         'transition-[background-color,box-shadow] duration-300 ease-out-soft',
-        overNight ? 'on-night bg-night/45 backdrop-blur-xl backdrop-saturate-150' : 'material',
-        lifted && !overNight
+        darkHeader ? 'on-night bg-night/95 backdrop-blur-xl backdrop-saturate-150' : 'material',
+        lifted && !darkHeader
           ? 'shadow-[0_1px_0_rgb(var(--line)/0.9),0_14px_34px_-28px_rgb(var(--ink)/0.55)]'
           : '',
       ].join(' ')}

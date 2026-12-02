@@ -103,6 +103,9 @@ export function CameraTimeline({
         );
       });
 
+      // Reveal the existing 3D journey as the photo-deck hero hands off.
+      tl.to('[data-journey-scene]', { autoAlpha: 1, duration: 0.5 }, 0.3);
+
       // The hero copy hands off to the first division card.
       const hero = document.querySelector<HTMLElement>('[data-journey-hero]');
       if (hero) {

@@ -55,7 +55,7 @@ export default function SceneCanvas({ trackId, stageId }: { trackId: string; sta
   }, []);
 
   return (
-    <div ref={host} className="absolute inset-0" aria-hidden="true">
+    <div ref={host} data-journey-scene className="absolute inset-0" style={{ opacity: 0 }} aria-hidden="true">
       <Canvas
         frameloop={visible ? 'always' : 'never'}
         dpr={tier === 'lite' ? [1, 1.5] : [1, 2]}
