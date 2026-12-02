@@ -2,6 +2,7 @@ import type { FieldConfig, FormConfig } from '@/lib/form-schema';
 import type { DivisionTheme } from '@/config/theme';
 import { site } from '@/config/site';
 import { SOURCING_DISCLAIMER } from '@/config/automotive';
+import { lightingDivision } from '@/config/lighting';
 
 /* =========================================================================
    THE ONLY FILE YOU EDIT TO ADD A DIVISION.
@@ -119,6 +120,7 @@ export const PHOTO_FIELD = ({
 });
 
 export const divisions: Division[] = [
+  lightingDivision,
   /* ---------------------------------------------------------------- 1 */
   {
     slug: 'security-smart-home',
@@ -156,7 +158,7 @@ export const divisions: Division[] = [
     audience: ['home', 'business'],
     audienceLine: 'Alarms, cameras and smart-home kit, fitted and monitored.',
     highlights: [
-      'Authorized Brinks Home Security dealer',
+      'Home security and smart automation',
       '24/7 monitoring',
       'Professional installation',
     ],
@@ -175,7 +177,7 @@ export const divisions: Division[] = [
     },
     scene: { shape: 'lattice' },
     notice:
-      'TKG Ventures Ltd is an authorized dealer of Brinks Home Security, delivering professional home security and smart automation solutions across select markets.',
+      'TKG Ventures Ltd provides home security and smart automation solutions. Equipment, installation scope and any monitoring provider are confirmed in your quotation.',
     form: {
       title: 'Security & smart home inquiry',
       intro: contactBlock('Tell us about the property and what you want covered.'),
@@ -1406,7 +1408,7 @@ export const divisions: Division[] = [
         // Written out rather than interpolated: this string is built while the
         // `divisions` array is still being constructed, so it cannot read its
         // own length. Update it if a division is added.
-        body: 'TKG Ventures sells across eight divisions every day. The advice comes from people doing it, not people who read about it.',
+        body: 'Advice comes from the TKG team working across our service divisions and speaking with customers about what they need.',
       },
       {
         title: 'Lead generation with a phone attached',

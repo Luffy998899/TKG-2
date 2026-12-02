@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: TKG Ventures",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "paper",
+        "tonalRamp": [
+          "oklch(0.1500 0.0057 84.57)",
+          "oklch(0.2643 0.0057 84.57)",
+          "oklch(0.3786 0.0057 84.57)",
+          "oklch(0.4929 0.0057 84.57)",
+          "oklch(0.6071 0.0057 84.57)",
+          "oklch(0.7214 0.0057 84.57)",
+          "oklch(0.8357 0.0057 84.57)",
+          "oklch(0.9500 0.0057 84.57)"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "paper raised",
+        "tonalRamp": [
+          "oklch(0.1500 0.0000 89.88)",
+          "oklch(0.2643 0.0000 89.88)",
+          "oklch(0.3786 0.0000 89.88)",
+          "oklch(0.4929 0.0000 89.88)",
+          "oklch(0.6071 0.0000 89.88)",
+          "oklch(0.7214 0.0000 89.88)",
+          "oklch(0.8357 0.0000 89.88)",
+          "oklch(0.9500 0.0000 89.88)"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "paper sunk",
+        "tonalRamp": [
+          "oklch(0.1500 0.0099 87.47)",
+          "oklch(0.2643 0.0099 87.47)",
+          "oklch(0.3786 0.0099 87.47)",
+          "oklch(0.4929 0.0099 87.47)",
+          "oklch(0.6071 0.0099 87.47)",
+          "oklch(0.7214 0.0099 87.47)",
+          "oklch(0.8357 0.0099 87.47)",
+          "oklch(0.9500 0.0099 87.47)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink",
+        "tonalRamp": [
+          "oklch(0.1500 0.0065 78.18)",
+          "oklch(0.2643 0.0065 78.18)",
+          "oklch(0.3786 0.0065 78.18)",
+          "oklch(0.4929 0.0065 78.18)",
+          "oklch(0.6071 0.0065 78.18)",
+          "oklch(0.7214 0.0065 78.18)",
+          "oklch(0.8357 0.0065 78.18)",
+          "oklch(0.9500 0.0065 78.18)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "ink soft",
+        "tonalRamp": [
+          "oklch(0.1500 0.0117 72.51)",
+          "oklch(0.2643 0.0117 72.51)",
+          "oklch(0.3786 0.0117 72.51)",
+          "oklch(0.4929 0.0117 72.51)",
+          "oklch(0.6071 0.0117 72.51)",
+          "oklch(0.7214 0.0117 72.51)",
+          "oklch(0.8357 0.0117 72.51)",
+          "oklch(0.9500 0.0117 72.51)"
+        ]
+      },
+      "ink-mute": {
+        "role": "neutral",
+        "displayName": "ink mute",
+        "tonalRamp": [
+          "oklch(0.1500 0.0157 78.18)",
+          "oklch(0.2643 0.0157 78.18)",
+          "oklch(0.3786 0.0157 78.18)",
+          "oklch(0.4929 0.0157 78.18)",
+          "oklch(0.6071 0.0157 78.18)",
+          "oklch(0.7214 0.0157 78.18)",
+          "oklch(0.8357 0.0157 78.18)",
+          "oklch(0.9500 0.0157 78.18)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "line",
+        "tonalRamp": [
+          "oklch(0.1500 0.0134 82.40)",
+          "oklch(0.2643 0.0134 82.40)",
+          "oklch(0.3786 0.0134 82.40)",
+          "oklch(0.4929 0.0134 82.40)",
+          "oklch(0.6071 0.0134 82.40)",
+          "oklch(0.7214 0.0134 82.40)",
+          "oklch(0.8357 0.0134 82.40)",
+          "oklch(0.9500 0.0134 82.40)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "line strong",
+        "tonalRamp": [
+          "oklch(0.1500 0.0179 84.59)",
+          "oklch(0.2643 0.0179 84.59)",
+          "oklch(0.3786 0.0179 84.59)",
+          "oklch(0.4929 0.0179 84.59)",
+          "oklch(0.6071 0.0179 84.59)",
+          "oklch(0.7214 0.0179 84.59)",
+          "oklch(0.8357 0.0179 84.59)",
+          "oklch(0.9500 0.0179 84.59)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "night",
+        "tonalRamp": [
+          "oklch(0.1500 0.0158 261.54)",
+          "oklch(0.2643 0.0158 261.54)",
+          "oklch(0.3786 0.0158 261.54)",
+          "oklch(0.4929 0.0158 261.54)",
+          "oklch(0.6071 0.0158 261.54)",
+          "oklch(0.7214 0.0158 261.54)",
+          "oklch(0.8357 0.0158 261.54)",
+          "oklch(0.9500 0.0158 261.54)"
+        ]
+      },
+      "night-soft": {
+        "role": "neutral",
+        "displayName": "night soft",
+        "tonalRamp": [
+          "oklch(0.1500 0.0194 258.36)",
+          "oklch(0.2643 0.0194 258.36)",
+          "oklch(0.3786 0.0194 258.36)",
+          "oklch(0.4929 0.0194 258.36)",
+          "oklch(0.6071 0.0194 258.36)",
+          "oklch(0.7214 0.0194 258.36)",
+          "oklch(0.8357 0.0194 258.36)",
+          "oklch(0.9500 0.0194 258.36)"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "night line",
+        "tonalRamp": [
+          "oklch(0.1500 0.0241 258.36)",
+          "oklch(0.2643 0.0241 258.36)",
+          "oklch(0.3786 0.0241 258.36)",
+          "oklch(0.4929 0.0241 258.36)",
+          "oklch(0.6071 0.0241 258.36)",
+          "oklch(0.7214 0.0241 258.36)",
+          "oklch(0.8357 0.0241 258.36)",
+          "oklch(0.9500 0.0241 258.36)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "accent",
+        "tonalRamp": [
+          "oklch(0.1500 0.1368 256.06)",
+          "oklch(0.2643 0.1368 256.06)",
+          "oklch(0.3786 0.1368 256.06)",
+          "oklch(0.4929 0.1368 256.06)",
+          "oklch(0.6071 0.1368 256.06)",
+          "oklch(0.7214 0.1368 256.06)",
+          "oklch(0.8357 0.1368 256.06)",
+          "oklch(0.9500 0.1368 256.06)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "accent ink",
+        "tonalRamp": [
+          "oklch(0.1500 0.1157 256.09)",
+          "oklch(0.2643 0.1157 256.09)",
+          "oklch(0.3786 0.1157 256.09)",
+          "oklch(0.4929 0.1157 256.09)",
+          "oklch(0.6071 0.1157 256.09)",
+          "oklch(0.7214 0.1157 256.09)",
+          "oklch(0.8357 0.1157 256.09)",
+          "oklch(0.9500 0.1157 256.09)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "accent soft",
+        "tonalRamp": [
+          "oklch(0.1500 0.0154 257.20)",
+          "oklch(0.2643 0.0154 257.20)",
+          "oklch(0.3786 0.0154 257.20)",
+          "oklch(0.4929 0.0154 257.20)",
+          "oklch(0.6071 0.0154 257.20)",
+          "oklch(0.7214 0.0154 257.20)",
+          "oklch(0.8357 0.0154 257.20)",
+          "oklch(0.9500 0.0154 257.20)"
+        ]
+      },
+      "accent-contrast": {
+        "role": "primary",
+        "displayName": "accent contrast",
+        "tonalRamp": [
+          "oklch(0.1500 0.0000 89.88)",
+          "oklch(0.2643 0.0000 89.88)",
+          "oklch(0.3786 0.0000 89.88)",
+          "oklch(0.4929 0.0000 89.88)",
+          "oklch(0.6071 0.0000 89.88)",
+          "oklch(0.7214 0.0000 89.88)",
+          "oklch(0.8357 0.0000 89.88)",
+          "oklch(0.9500 0.0000 89.88)"
+        ]
+      },
+      "accent-bright": {
+        "role": "primary",
+        "displayName": "accent bright",
+        "tonalRamp": [
+          "oklch(0.1500 0.1043 251.38)",
+          "oklch(0.2643 0.1043 251.38)",
+          "oklch(0.3786 0.1043 251.38)",
+          "oklch(0.4929 0.1043 251.38)",
+          "oklch(0.6071 0.1043 251.38)",
+          "oklch(0.7214 0.1043 251.38)",
+          "oklch(0.8357 0.1043 251.38)",
+          "oklch(0.9500 0.1043 251.38)"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "danger",
+        "tonalRamp": [
+          "oklch(0.1500 0.1530 27.03)",
+          "oklch(0.2643 0.1530 27.03)",
+          "oklch(0.3786 0.1530 27.03)",
+          "oklch(0.4929 0.1530 27.03)",
+          "oklch(0.6071 0.1530 27.03)",
+          "oklch(0.7214 0.1530 27.03)",
+          "oklch(0.8357 0.1530 27.03)",
+          "oklch(0.9500 0.1530 27.03)"
+        ]
+      },
+      "ok": {
+        "role": "success",
+        "displayName": "ok",
+        "tonalRamp": [
+          "oklch(0.1500 0.0968 162.74)",
+          "oklch(0.2643 0.0968 162.74)",
+          "oklch(0.3786 0.0968 162.74)",
+          "oklch(0.4929 0.0968 162.74)",
+          "oklch(0.6071 0.0968 162.74)",
+          "oklch(0.7214 0.0968 162.74)",
+          "oklch(0.8357 0.0968 162.74)",
+          "oklch(0.9500 0.0968 162.74)"
+        ]
+      },
+      "lighting-accent": {
+        "role": "secondary",
+        "displayName": "lighting accent",
+        "tonalRamp": [
+          "oklch(0.1500 0.0800 66.15)",
+          "oklch(0.2643 0.0800 66.15)",
+          "oklch(0.3786 0.0800 66.15)",
+          "oklch(0.4929 0.0800 66.15)",
+          "oklch(0.6071 0.0800 66.15)",
+          "oklch(0.7214 0.0800 66.15)",
+          "oklch(0.8357 0.0800 66.15)",
+          "oklch(0.9500 0.0800 66.15)"
+        ]
+      },
+      "lighting-ink": {
+        "role": "secondary",
+        "displayName": "lighting ink",
+        "tonalRamp": [
+          "oklch(0.1500 0.0722 66.43)",
+          "oklch(0.2643 0.0722 66.43)",
+          "oklch(0.3786 0.0722 66.43)",
+          "oklch(0.4929 0.0722 66.43)",
+          "oklch(0.6071 0.0722 66.43)",
+          "oklch(0.7214 0.0722 66.43)",
+          "oklch(0.8357 0.0722 66.43)",
+          "oklch(0.9500 0.0722 66.43)"
+        ]
+      },
+      "lighting-soft": {
+        "role": "secondary",
+        "displayName": "lighting soft",
+        "tonalRamp": [
+          "oklch(0.1500 0.0238 79.74)",
+          "oklch(0.2643 0.0238 79.74)",
+          "oklch(0.3786 0.0238 79.74)",
+          "oklch(0.4929 0.0238 79.74)",
+          "oklch(0.6071 0.0238 79.74)",
+          "oklch(0.7214 0.0238 79.74)",
+          "oklch(0.8357 0.0238 79.74)",
+          "oklch(0.9500 0.0238 79.74)"
+        ]
+      },
+      "lighting-bright": {
+        "role": "secondary",
+        "displayName": "lighting bright",
+        "tonalRamp": [
+          "oklch(0.1500 0.0864 77.11)",
+          "oklch(0.2643 0.0864 77.11)",
+          "oklch(0.3786 0.0864 77.11)",
+          "oklch(0.4929 0.0864 77.11)",
+          "oklch(0.6071 0.0864 77.11)",
+          "oklch(0.7214 0.0864 77.11)",
+          "oklch(0.8357 0.0864 77.11)",
+          "oklch(0.9500 0.0864 77.11)"
+        ]
+      },
+      "lighting-glow": {
+        "role": "secondary",
+        "displayName": "lighting glow",
+        "tonalRamp": [
+          "oklch(0.1500 0.0967 74.32)",
+          "oklch(0.2643 0.0967 74.32)",
+          "oklch(0.3786 0.0967 74.32)",
+          "oklch(0.4929 0.0967 74.32)",
+          "oklch(0.6071 0.0967 74.32)",
+          "oklch(0.7214 0.0967 74.32)",
+          "oklch(0.8357 0.0967 74.32)",
+          "oklch(0.9500 0.0967 74.32)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "lighting-hero": {
+        "displayName": "Lighting hero",
+        "purpose": "Fluid lighting hero heading; does not replace standard heading scale."
+      }
+    },
+    "shadows": [
+      {
+        "name": "raise",
+        "value": "0 1px 2px rgb(var(--ink) / 0.04), 0 12px 28px -18px rgb(var(--ink) / 0.30)",
+        "purpose": "Resting card and solid button ambient depth."
+      },
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgb(var(--ink) / 0.05), 0 26px 60px -32px rgb(var(--ink) / 0.42)",
+        "purpose": "Interactive card hover."
+      },
+      {
+        "name": "float",
+        "value": "0 2px 4px rgb(var(--ink) / 0.06), 0 40px 90px -44px rgb(var(--ink) / 0.55)",
+        "purpose": "Anchored service menu."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 1px 0 rgb(var(--line) / 0.9), 0 14px 34px -28px rgb(var(--ink) / 0.55)",
+        "purpose": "Light header after scrolling."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-soft",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Colour transitions and hover response."
+      },
+      {
+        "name": "ease-in-soft",
+        "value": "cubic-bezier(0.64, 0, 0.78, 0)",
+        "purpose": "Configured mirrored entrance curve."
+      },
+      {
+        "name": "ease-ui-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Dropdown, FAQ and form feedback."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Mobile sheet."
+      },
+      {
+        "name": "dropdown",
+        "value": "120ms close / 180ms open",
+        "purpose": "Opacity and transform; visibility delayed on close."
+      },
+      {
+        "name": "mobile-sheet",
+        "value": "160ms close / 220ms open",
+        "purpose": "Opacity and vertical movement."
+      },
+      {
+        "name": "control",
+        "value": "150ms",
+        "purpose": "Buttons, chips and fields."
+      },
+      {
+        "name": "card",
+        "value": "300ms",
+        "purpose": "Border, shadow and hover movement."
+      },
+      {
+        "name": "image-hover",
+        "value": "600ms",
+        "purpose": "Scale to 1.03 for fine hover pointers."
+      },
+      {
+        "name": "hero-rise",
+        "value": "750ms; 50ms–500ms stagger",
+        "purpose": "Existing journey hero entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ],
+    "evidence": {
+      "mode": "source-only",
+      "renderedVerification": false,
+      "screenshots": false,
+      "notes": "Tailwind 3 default breakpoint values apply; md and xl also occur directly in global CSS. Tonal ramps are synthesized OKLCH preview metadata, not additional application tokens. Component snippets expand observed styles and use CSS variable fallbacks; no new imagery."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Shared pill action; accent variables follow the enclosing division.",
+      "html": "<button type=\"button\" class=\"ds-button-primary\">Primary action</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.8125rem 1.375rem;border:none;border-radius:9999px;background:rgb(var(--ink, 28 26 23));color:rgb(var(--paper, 247 245 241));font:600 .8125rem/1 Inter,system-ui,sans-serif;letter-spacing:.004em;transition:transform 150ms cubic-bezier(0.22,1,0.36,1),background-color 150ms cubic-bezier(0.22,1,0.36,1),color 150ms cubic-bezier(0.22,1,0.36,1),border-color 150ms cubic-bezier(0.22,1,0.36,1);box-shadow:0 1px 2px rgb(var(--ink, 28 26 23) / 0.04), 0 12px 28px -18px rgb(var(--ink, 28 26 23) / 0.30);}.ds-button-primary:hover{background:rgb(var(--accent-ink, 27 76 138))}.ds-button-primary:active{transform:scale(.96)}.ds-button-primary:focus-visible{outline:2px solid rgb(var(--accent, 31 92 168));outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-button-primary:active{transform:none}}"
+    },
+    {
+      "name": "Accent action",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "Shared pill action; accent variables follow the enclosing division.",
+      "html": "<button type=\"button\" class=\"ds-button-accent\">Accent action</button>",
+      "css": ".ds-button-accent{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.8125rem 1.375rem;border:none;border-radius:9999px;background:rgb(var(--accent, 31 92 168));color:rgb(var(--accent-contrast, 255 255 255));font:600 .8125rem/1 Inter,system-ui,sans-serif;letter-spacing:.004em;transition:transform 150ms cubic-bezier(0.22,1,0.36,1),background-color 150ms cubic-bezier(0.22,1,0.36,1),color 150ms cubic-bezier(0.22,1,0.36,1),border-color 150ms cubic-bezier(0.22,1,0.36,1);box-shadow:0 1px 2px rgb(var(--ink, 28 26 23) / 0.04), 0 12px 28px -18px rgb(var(--ink, 28 26 23) / 0.30);}.ds-button-accent:hover{background:rgb(var(--accent-ink, 27 76 138))}.ds-button-accent:active{transform:scale(.96)}.ds-button-accent:focus-visible{outline:2px solid rgb(var(--accent, 31 92 168));outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-button-accent:active{transform:none}}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Shared pill action; accent variables follow the enclosing division.",
+      "html": "<button type=\"button\" class=\"ds-button-ghost\">Secondary action</button>",
+      "css": ".ds-button-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.8125rem 1.375rem;border:1px solid rgb(var(--line, 223 218 209));border-radius:9999px;background:rgb(var(--paper-raised, 255 255 255) / .6);color:rgb(var(--ink, 28 26 23));font:600 .8125rem/1 Inter,system-ui,sans-serif;letter-spacing:.004em;transition:transform 150ms cubic-bezier(0.22,1,0.36,1),background-color 150ms cubic-bezier(0.22,1,0.36,1),color 150ms cubic-bezier(0.22,1,0.36,1),border-color 150ms cubic-bezier(0.22,1,0.36,1);}.ds-button-ghost:hover{border-color:rgb(var(--accent, 31 92 168) / .5);background:rgb(var(--accent-soft, 230 237 247));color:rgb(var(--accent-ink, 27 76 138))}.ds-button-ghost:active{transform:scale(.96)}.ds-button-ghost:focus-visible{outline:2px solid rgb(var(--accent, 31 92 168));outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-button-ghost:active{transform:none}}"
+    },
+    {
+      "name": "Inverse action",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Shared pill action; accent variables follow the enclosing division.",
+      "html": "<div class=\"ds-night\"><button type=\"button\" class=\"ds-button-inverse\">Inverse action</button></div>",
+      "css": ".ds-button-inverse{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.8125rem 1.375rem;border:1px solid rgb(var(--paper, 247 245 241) / .25);border-radius:9999px;background:transparent;color:rgb(var(--paper, 247 245 241));font:600 .8125rem/1 Inter,system-ui,sans-serif;letter-spacing:.004em;transition:transform 150ms cubic-bezier(0.22,1,0.36,1),background-color 150ms cubic-bezier(0.22,1,0.36,1),color 150ms cubic-bezier(0.22,1,0.36,1),border-color 150ms cubic-bezier(0.22,1,0.36,1);}.ds-button-inverse:hover{border-color:rgb(var(--paper, 247 245 241) / .5);background:rgb(var(--paper, 247 245 241) / .1)}.ds-button-inverse:active{transform:scale(.96)}.ds-button-inverse:focus-visible{outline:2px solid rgb(var(--accent, 31 92 168));outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-button-inverse:active{transform:none}}.ds-night{background:rgb(var(--night,14 18 25));padding:1.5rem}"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "field-control",
+      "description": "Labelled service form control with invalid and focus feedback.",
+      "html": "<label class=\"ds-label\" for=\"ds-property\">Property address</label><input id=\"ds-property\" class=\"ds-field\" placeholder=\"Property address\">",
+      "css": ".ds-label{display:block;margin-bottom:.5rem;font:600 .8125rem/1.5 Inter,system-ui,sans-serif;color:rgb(var(--ink-soft,85 80 74))}.ds-field{width:100%;min-height:48px;padding:.75rem 1rem;border:1px solid rgb(var(--line, 223 218 209));border-radius:.75rem;background:rgb(var(--paper-raised,255 255 255));color:rgb(var(--ink, 28 26 23));font:1rem/1.65 Inter,system-ui,sans-serif;transition:border-color 150ms cubic-bezier(0.22,1,0.36,1),box-shadow 150ms cubic-bezier(0.22,1,0.36,1)}.ds-field::placeholder{color:rgb(var(--ink-mute,111 105 96))}.ds-field:hover{border-color:rgb(var(--line-strong,199 193 181))}.ds-field:focus{outline:none;border-color:rgb(var(--accent, 31 92 168));box-shadow:0 0 0 3px rgb(var(--accent,31 92 168) / .16)}.ds-field[aria-invalid=true]{border-color:rgb(var(--danger,163 47 42))}.ds-field[aria-invalid=true]:focus{box-shadow:0 0 0 3px rgb(var(--danger,163 47 42) / .16)}"
+    },
+    {
+      "name": "Division chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Small pill link for divisions and filters.",
+      "html": "<a class=\"ds-chip\" href=\"#lighting\">Lighting</a>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:.375rem;padding:.375rem .75rem;border:1px solid rgb(var(--line, 223 218 209));border-radius:9999px;background:rgb(var(--paper-raised,255 255 255));color:rgb(var(--ink-soft,85 80 74));font:.8125rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.004em;text-decoration:none;transition:background-color 150ms cubic-bezier(0.22,1,0.36,1),color 150ms cubic-bezier(0.22,1,0.36,1),border-color 150ms cubic-bezier(0.22,1,0.36,1)}.ds-chip:hover{border-color:rgb(var(--accent,31 92 168) / .5);background:rgb(var(--accent-soft, 230 237 247));color:rgb(var(--accent-ink, 27 76 138))}.ds-chip:focus-visible{outline:2px solid rgb(var(--accent, 31 92 168));outline-offset:3px}"
+    },
+    {
+      "name": "Interactive card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Representative card body; imagery intentionally omitted rather than fabricated.",
+      "html": "<a href=\"#lighting\" class=\"ds-card\"><span class=\"ds-index\">01</span><h3 class=\"ds-title\">Permanent Outdoor Lighting</h3><p class=\"ds-copy\">A lighting design for your property.</p><span class=\"ds-action\">Explore Lighting</span></a>",
+      "css": ".ds-card{display:block;padding:1.5rem;border:1px solid rgb(var(--line, 223 218 209));border-radius:1.25rem;background:rgb(var(--paper-raised,255 255 255));color:rgb(var(--ink, 28 26 23));box-shadow:0 1px 2px rgb(var(--ink, 28 26 23) / 0.04), 0 12px 28px -18px rgb(var(--ink, 28 26 23) / 0.30);text-decoration:none;transition:box-shadow 300ms cubic-bezier(0.22,1,0.36,1),border-color 300ms cubic-bezier(0.22,1,0.36,1),transform 300ms cubic-bezier(0.22,1,0.36,1)}.ds-card:hover{border-color:rgb(var(--accent,31 92 168) / .4);box-shadow:0 1px 2px rgb(var(--ink,28 26 23) / .05),0 26px 60px -32px rgb(var(--ink,28 26 23) / .42)}.ds-index{font:600 .6875rem/1.35 Archivo,system-ui,sans-serif;letter-spacing:.1em;color:rgb(var(--ink-mute,111 105 96))}.ds-title{margin:1.25rem 0 0;font:600 1.5rem/1.2 Archivo,system-ui,sans-serif;letter-spacing:-.022em}.ds-copy{margin:1rem 0 0;font:1rem/1.65 Inter,system-ui,sans-serif;color:rgb(var(--ink-soft,85 80 74))}.ds-action{display:block;margin-top:2rem;font:600 .8125rem/1.5 Inter,system-ui,sans-serif}.ds-card:focus-visible{outline:2px solid rgb(var(--accent, 31 92 168));outline-offset:3px}@media(hover:hover) and (pointer:fine){.ds-card:hover{transform:translateY(-2px)}}@media(prefers-reduced-motion:reduce){.ds-card:hover{transform:none}}"
+    },
+    {
+      "name": "Navigation links",
+      "kind": "nav",
+      "description": "Extracted desktop link treatments; this snippet does not implement the menu runtime.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a href=\"#services\" aria-current=\"page\">Services</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;background:rgb(var(--paper,247 245 241) / .72);backdrop-filter:blur(20px) saturate(180%);padding:.5rem}.ds-nav a{padding:.5rem 1rem;border-radius:9999px;color:rgb(var(--ink-soft,85 80 74));font:500 .8125rem/1.5 Inter,system-ui,sans-serif;text-decoration:none;transition:background-color 150ms cubic-bezier(0.22,1,0.36,1),color 150ms cubic-bezier(0.22,1,0.36,1)}.ds-nav a:hover{color:rgb(var(--ink, 28 26 23));background:rgb(var(--ink,28 26 23) / .04)}.ds-nav a[aria-current=page]{background:rgb(var(--accent-soft, 230 237 247));color:rgb(var(--accent-ink, 27 76 138))}.ds-nav a:focus-visible{outline:2px solid rgb(var(--accent, 31 92 168));outline-offset:3px}@media(prefers-reduced-transparency:reduce){.ds-nav{background:rgb(var(--paper, 247 245 241));backdrop-filter:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Paper and Evening Light",
+    "overview": "Warm paper supports readable service content; cool night supports large, confident headings and supplied photography. Archivo gives headings their compact presence; Inter keeps navigation and forms calm. Lighting extends this incumbent system with warm gold through the existing scoped accent mechanism.\n\nThis is a source-derived reference, not a visual acceptance report. Sources: `src/app/globals.css`, `tailwind.config.ts`, `src/config/theme.ts`, `src/config/lighting.ts`, and shipped header, division-card, form and lighting components. Browser inspection and screenshots were unavailable; rendered layout and appearance remain unverified. The North Star is descriptive documentation, not a newly approved brand claim.\n\nThis captures the public application's reusable vocabulary, not every literal across every surface. Deliberate incumbent exceptions include the black mask stop (#000), WhatsApp green (#25D366), the journey camera tint (#cfe0ff), the wordmark's 1.125rem sizing and the global focus outline's 3px radius. Email templates retain their own delivery-safe typography and radii; these are not global website tokens. Preserve these contextual exceptions unless their own surface is being redesigned.",
+    "keyCharacteristics": [
+      "Warm neutral content surfaces and cool dark hero sections.",
+      "Tight Archivo headings paired with readable Inter text.",
+      "Pill actions, softly rounded containers and restrained ambient depth.",
+      "Division-scoped accents with separate light-ground and night-ground roles."
+    ],
+    "rules": [
+      {
+        "name": "The Two Grounds Rule",
+        "body": "Use the dark accent forms on paper and the bright form on night; preserve the existing inversion rules when nesting a light form in a dark section.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** retain Archivo/Inter, paper surfaces and cool night heroes.",
+      "**Do** scope lighting gold through the existing accent variables.",
+      "**Do** preserve focus feedback, touch targets and reduced-motion alternatives.",
+      "**Do** use genuine, permissioned TKG photographs when available."
+    ],
+    "donts": [
+      "**Don't** treat bright night accents as body text on paper.",
+      "**Don't** replace missing installation photos with invented project work.",
+      "**Don't** imply that this source extraction verifies rendered appearance."
+    ]
+  }
+}

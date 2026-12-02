@@ -23,7 +23,7 @@ export default function ServiceGuidePage({ params }: Params) {
   if (!guide) notFound();
   const division = getDivision(guide.division)!;
   const servicePath = divisionPath(division.slug);
-  const inquiryId = ({ automotive: 'requirements', telecommunications: 'check', 'security-smart-home': 'build' } as Record<string, string>)[division.slug] ?? 'inquiry';
+  const inquiryId = ({ automotive: 'requirements', telecommunications: 'check', 'security-smart-home': 'build', 'permanent-lighting': 'lighting-consultation' } as Record<string, string>)[division.slug] ?? 'inquiry';
   const url = new URL(guidePath(guide.slug), site.url).toString();
   const relatedGuides = guide.relatedDivisions.map(guideForDivision).filter((item) => item !== undefined);
   return (
@@ -82,7 +82,7 @@ export default function ServiceGuidePage({ params }: Params) {
         <div className="shell py-section">
           <h2 id="related-guides-heading" className="font-display text-2xl font-semibold text-ink md:text-3xl">Related planning guides</h2>
           <div className="mt-7 grid gap-5 md:grid-cols-2">{relatedGuides.map((related) => <Link key={related.slug} href={guidePath(related.slug)} className="card card-interactive p-6"><h3 className="font-display text-card-title font-semibold">{related.title}</h3><p className="mt-3 text-body text-ink-soft">{related.description}</p></Link>)}</div>
-          <Link href="/guides" className="mt-7 inline-flex items-center gap-2 font-semibold text-accent-ink underline underline-offset-4">All eight service guides <ArrowIcon width={18} height={18} /></Link>
+              <Link href="/guides" className="mt-7 inline-flex items-center gap-2 font-semibold text-accent-ink underline underline-offset-4">All service guides <ArrowIcon width={18} height={18} /></Link>
         </div>
       </section>
     </div>

@@ -6,6 +6,10 @@ import { logoutAction } from '@/app/admin/actions';
 
 const items = [
   { href: '/admin', label: 'Inbox', exact: true },
+  { href: '/admin/quotations', label: 'Quotations' },
+  { href: '/crm/customers', label: 'Customers (CRM)' },
+  { href: '/admin/lighting', label: 'Lighting photos' },
+  { href: '/admin/inventory', label: 'Vehicle inventory' },
   { href: '/admin/settings', label: 'Site details' },
   { href: '/admin/testimonials', label: 'Reviews' },
   { href: '/admin/branding', label: 'Favicon' },

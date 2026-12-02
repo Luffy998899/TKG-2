@@ -17,7 +17,6 @@ export function BottomTabs() {
         {TABS.map(({ href, label, icon: Icon }) => {
           const active =
             isActive(pathname, href) ||
-            (href === '/leads' && pathname.startsWith('/customers')) ||
             (href === '/more' && MORE_PATHS.some((path) => isActive(pathname, path)));
           return (
             <li key={href}>
@@ -55,7 +54,7 @@ export function SideNav({ isAdmin }: { isAdmin: boolean }) {
           {group.title ? <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-ink-mute">{group.title}</p> : null}
           <ul className="space-y-0.5">
             {group.items.map(({ href, label, icon: Icon }) => {
-              const active = isActive(pathname, href) || (href === '/leads' && pathname.startsWith('/customers'));
+              const active = isActive(pathname, href);
               return (
                 <li key={href}>
                   <Link

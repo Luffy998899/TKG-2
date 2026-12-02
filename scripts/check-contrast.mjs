@@ -29,7 +29,7 @@ const ratio = (a, b) => {
 };
 
 const themeSrc = readFileSync(new URL('../src/config/theme.ts', import.meta.url), 'utf8');
-const divisionsSrc = readFileSync(new URL('../src/config/divisions.ts', import.meta.url), 'utf8');
+const divisionsSrc = readFileSync(new URL('../src/config/divisions.ts', import.meta.url), 'utf8') + '\n' + readFileSync(new URL('../src/config/lighting.ts', import.meta.url), 'utf8');
 
 const HEX = String.raw`\s*'(#[0-9a-fA-F]{6})'`;
 

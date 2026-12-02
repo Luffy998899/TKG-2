@@ -11,6 +11,7 @@
  */
 
 export const DIVISION_SLUGS = [
+  'permanent-lighting',
   'security-smart-home', 'telecommunications', 'automotive', 'real-estate',
   'moving-delivery', 'cleaning', 'staffing', 'business-services',
 ] as const;

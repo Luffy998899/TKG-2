@@ -12,7 +12,7 @@ import { site } from '@/config/site';
    -----------
    Product copy describes product CATEGORIES and is deliberately written
    without model numbers, prices, technical figures or warranty terms. Do not
-   add any of those until they come from Brinks or the manufacturer - an
+   add any of those until they come from the supplier or manufacturer - an
    invented spec is a warranty claim waiting to happen. Exact models are
    confirmed on the consultation, and the product pages say so.
    ========================================================================= */
@@ -294,7 +294,7 @@ export interface TrustPoint {
 }
 
 export const trustPoints: TrustPoint[] = [
-  { label: 'Authorized Brinks Home Security Dealer', mark: 'shield' },
+  { label: 'Home Security & Automation', mark: 'shield' },
   { label: '24/7 Monitoring', mark: 'clock' },
   { label: 'Professional Installation', mark: 'wrench' },
   { label: 'Smartphone Control', mark: 'phone-app' },
@@ -347,8 +347,8 @@ export const audiencePaths: AudiencePath[] = [
 
 export const whyChoose: { title: string; body: string }[] = [
   {
-    title: 'An authorized Brinks dealer',
-    body: 'Not a reseller of whatever is cheapest this quarter. Brinks Home Security solutions and professional monitoring, professionally specified and installed by TKG Ventures.',
+    title: 'Security for your property',
+    body: 'Equipment and installation are specified for your property. We confirm the monitoring provider and service terms before any agreement.',
   },
   {
     title: 'Specified for the building',
@@ -430,8 +430,8 @@ export const faqs: { question: string; answer: string }[] = [
       'You call the number and cancel it. If it keeps happening, that is a system problem, not a you problem. Tell us and we will come back and fix the sensor placement.',
   },
   {
-    question: 'Are you actually a Brinks dealer?',
-    answer: `Yes. ${site.legalName} is an authorized dealer of Brinks Home Security, delivering professional home security and smart automation solutions across select markets.`,
+    question: 'Who provides the monitoring service?',
+    answer: 'Your quotation identifies the monitoring provider, equipment and applicable terms before you enter a monitoring agreement.',
   },
   {
     question: 'Do you cover my area?',

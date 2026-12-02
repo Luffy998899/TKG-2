@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
 import { revalidateTag, revalidatePath } from 'next/cache';
 import {
   verifyPassword,
@@ -19,6 +20,7 @@ import {
 } from '@/lib/store';
 import { SITE_TAG, TESTIMONIALS_TAG } from '@/lib/settings';
 import { divisions } from '@/config/divisions';
+import { reserveLoginAttempt } from '@/lib/login-limit';
 
 /* =========================================================================
    Server actions for /admin. Every mutating action calls requireAdmin()
@@ -32,6 +34,8 @@ const str = (form: FormData, key: string): string =>
 /* ------------------------------------------------------------------ auth */
 
 export async function loginAction(form: FormData) {
+  // The deployment's nginx overwrites X-Real-IP with the actual remote address.
+  if (!(await reserveLoginAttempt(headers().get('x-real-ip') ?? 'local'))) redirect('/admin/login?error=limited');
   const password = str(form, 'password');
   if (!verifyPassword(password)) {
     redirect('/admin/login?error=1');

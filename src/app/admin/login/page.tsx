@@ -46,7 +46,7 @@ export default function AdminLoginPage({
               />
               {searchParams.error ? (
                 <p role="alert" className="mt-3 text-caption text-danger">
-                  That password is not right.
+                  {searchParams.error === 'limited' ? 'Too many login attempts. Please wait 15 minutes and try again.' : 'That password is not right.'}
                 </p>
               ) : null}
               <button type="submit" className="btn btn-primary mt-6 w-full">

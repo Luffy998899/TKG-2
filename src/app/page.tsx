@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import Link from 'next/link';
-import { Journey } from '@/components/journey/Journey';
+import { LightingHero } from '@/components/lighting/LightingHero';
 import { DivisionGrid } from '@/components/DivisionGrid';
 import { TrustStrip } from '@/components/TrustStrip';
 import { AudiencePaths } from '@/components/AudiencePaths';
@@ -35,7 +35,7 @@ const trust = [
 export default function HomePage() {
   return (
     <>
-      <Journey />
+      <LightingHero home />
 
       {/* ------------------------------------------------------ trust strip */}
       <TrustStrip />
@@ -138,7 +138,7 @@ export default function HomePage() {
           <div className="max-w-prose">
             <p className="eyebrow">Before you book</p>
             <h2 id="guides-heading" className="display-2 mt-4">Start with the right questions.</h2>
-            <p className="mt-5 text-body-lg text-ink-soft">Planning a move, comparing internet plans or preparing a business inquiry? Our eight service guides explain what to check and which details help the team give you a useful answer.</p>
+            <p className="mt-5 text-body-lg text-ink-soft">Planning lighting, a move or a new internet connection? Our service guides explain what to check and which details help the team prepare a useful quotation.</p>
           </div>
           <Link href="/guides" className="btn btn-accent">Explore the planning guides <ArrowIcon width={18} height={18} /></Link>
         </div>

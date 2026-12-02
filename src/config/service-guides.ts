@@ -19,6 +19,28 @@ export interface ServiceGuide {
  */
 export const serviceGuides: ServiceGuide[] = [
   {
+    slug: 'permanent-christmas-lighting-bc', division: 'permanent-lighting',
+    title: 'Permanent outdoor and Christmas lighting: plan your home installation',
+    seoTitle: 'Permanent & Christmas Lighting Installation Guide',
+    description: 'Plan outdoor lighting in the Lower Mainland and Fraser Valley: roofline photos, measurements, colours, installation scope, warranties and deposit questions.',
+    intro: 'A useful lighting quotation starts with your own property. Roofline length, access, mounting surfaces and the areas you want to illuminate all affect the design. Use this guide to prepare for a permanent outdoor or Christmas lighting consultation with TKG Ventures.',
+    serviceHeading: 'Plan your lighting before choosing a package',
+    serviceIntro: 'We serve the Lower Mainland and the Fraser Valley. Send your property address and a clear front photograph so we can discuss the rooflines, design and installation availability for your home or business.',
+    quickChecks: ['Photograph the full roofline and any separate garage or entrance.', 'List the elevations and lighting colours you want to explore.', 'Compare written installation scope, product warranty and deposit terms.'],
+    sections: [
+      { id: 'property', title: 'Start with the property and the rooflines', paragraphs: ['Take a straight, clear photograph that shows the whole roofline. Add a separate view for each side you want to light, including detached buildings. Avoid including people, vehicle number plates or other private details that are not needed for the design.', 'Tell us about the number of floors, roof access, soffit or fascia materials, nearby power and any property or strata restrictions. Measurements entered with a quotation should be checked before the installation scope is finalized.'], checklist: ['Property address and building type', 'Front, side and rear areas to include or exclude', 'Access restrictions and required permissions', 'Power availability and existing lighting to review'] },
+      { id: 'design', title: 'Compare everyday and holiday lighting designs', paragraphs: ['Think about how you want the home to look on an ordinary evening as well as at Christmas or another celebration. Warm white, single-colour and alternating-colour previews can help explain your preferences.', 'TKG can mark proposed lighting on your house photograph and share a private quotation with interactive colours. This is a design illustration rather than a photograph of a completed installation. Actual output, spacing, control features and colour options depend on the product specified in your proposal.'] },
+      { id: 'quotation', title: 'Check exactly what the installation price covers', paragraphs: ['Ask for the measured quantity, rate, selected package, discount, taxes and total. Check whether controllers, power supplies, additional elevations, access equipment and installation work are included. A package name alone does not explain those details.', 'Read the product and installation warranty separately, including who provides support and any exclusions. TKG publishes the actual terms in each proposal; this guide does not promise a particular product rating, lifetime warranty or installation time.'] },
+      { id: 'acceptance', title: 'Accept the right package and understand the deposit', paragraphs: ['Review the property address, chosen package, installation scope, warranty and expiry before accepting. Acceptance records your chosen proposal. The deposit is a separate step, using the amount and rule set out in that quotation.', 'If online deposit payment is enabled, checkout is handled by Stripe and payment is confirmed after verification. If something in the design or scope changes, request a revised quotation before proceeding. Keep your private proposal link for reviewing your own installation details.'] },
+    ],
+    faqs: [
+      { question: 'Do you offer permanent lighting near me?', answer: 'TKG Ventures serves the Lower Mainland and the Fraser Valley. Send your property address to confirm installation availability and arrange a lighting consultation.' },
+      { question: 'Can I preview Christmas lighting on my house?', answer: 'Yes. A house photograph can be used for a roofline design with interactive lighting colours. It illustrates the proposal; the actual installed result depends on the specified product and property.' },
+      { question: 'How much does permanent outdoor lighting cost?', answer: 'The price depends on measured rooflines, the chosen equipment, mounting access and installation scope. Request an itemized TKG quotation with package options, any discount, taxes and the deposit clearly shown.' },
+      { question: 'What warranty is included?', answer: 'Your proposal states the actual product and installation warranty terms. Review the coverage, exclusions and support arrangements before accepting; no standard warranty length is promised in this guide.' },
+    ], relatedDivisions: ['security-smart-home', 'telecommunications'],
+  },
+  {
     slug: 'security-camera-installation-planning', division: 'security-smart-home',
     title: 'Security camera installation: plan the coverage before the equipment',
     seoTitle: 'Security Camera Installation Planning Guide',

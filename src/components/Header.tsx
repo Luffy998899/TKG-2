@@ -96,12 +96,35 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeAtDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener('change', closeAtDesktop);
+    return () => desktop.removeEventListener('change', closeAtDesktop);
+  }, []);
+
+  useEffect(() => {
     if (!menuOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const sheet = document.getElementById('mobile-menu');
+    const covered = Array.from(document.querySelectorAll<HTMLElement>('main, footer, [aria-label="Quick contact"]'));
+    covered.forEach((element) => element.setAttribute('inert', ''));
+    const first = sheet?.querySelector<HTMLAnchorElement>('a');
+    first?.focus();
     window.__lenis?.stop();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Tab') {
+        const targets = Array.from(document.querySelectorAll<HTMLElement>('.menu-toggle, #mobile-menu a')).filter((element) => element.getClientRects().length);
+        const index = targets.indexOf(document.activeElement as HTMLElement);
+        if (e.shiftKey && index <= 0) { e.preventDefault(); targets[targets.length - 1]?.focus(); }
+        else if (!e.shiftKey && index === targets.length - 1) { e.preventDefault(); targets[0]?.focus(); }
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => {
       window.__lenis?.start();
+      covered.forEach((element) => element.removeAttribute('inert'));
+      previous?.focus();
       window.removeEventListener('keydown', onKey);
     };
   }, [menuOpen]);
@@ -112,7 +135,12 @@ export function Header() {
     const onDown = (e: PointerEvent) => {
       if (!servicesRef.current?.contains(e.target as Node)) setServicesOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setServicesOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setServicesOpen(false);
+        servicesRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
+      }
+    };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => {
@@ -282,7 +310,7 @@ export function Header() {
           className="menu-toggle -mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-[background-color,color] duration-150 active:bg-ink/[0.06] lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          onPointerDown={() => setMenuOpen((v) => !v)}
+          onClick={() => setMenuOpen((v) => !v)}
         >
           <span className="sr-only">{menuOpen ? 'Close menu' : 'Open menu'}</span>
           {menuOpen ? <CloseIcon /> : <MenuIcon />}

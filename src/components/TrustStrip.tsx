@@ -22,11 +22,9 @@ const stats = site.proof.map((stat) => ({
 }));
 
 /**
- * Confirmed partners only. Brinks is documented on tkg-ventures-ltd.webflow.io
- * ("an authorized dealer of Brinks Home Security"). Add a name here only when
- * the relationship is real; swap a plate for an <Image> of the supplied logo.
+ * Add a partner only after the business confirms the relationship.
  */
-const partners = ['Brinks Home Security'];
+const partners: string[] = [];
 
 export function TrustStrip() {
   return (

@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, rename, stat } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rename, stat, unlink, rmdir } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { join, basename, extname } from 'node:path';
@@ -125,8 +125,9 @@ async function readJson<T>(name: string, fallback: T): Promise<T> {
   try {
     const raw = await readFile(join(ROOT, name), 'utf8');
     return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return fallback;
+    throw error;
   }
 }
 
@@ -137,6 +138,34 @@ async function writeJson(name: string, value: unknown) {
   const tmp = `${target}.${randomUUID()}.tmp`;
   await writeFile(tmp, JSON.stringify(value, null, 2), 'utf8');
   await rename(tmp, target);
+}
+
+/** Lock the entire read/change/write across processes. Fail closed on stale locks. */
+export async function changeRecords<T, R>(name: string, fallback: T, change: (current: T) => { value: T; result: R } | Promise<{ value: T; result: R }>): Promise<R> {
+  if (!/^[a-z0-9-]+\.json$/.test(name)) throw new Error('Invalid store name.');
+  await ensureDirs();
+  const lock = join(ROOT, `${name}.lock`);
+  const deadline = Date.now() + 10_000;
+  for (;;) {
+    try { await mkdir(lock); break; }
+    catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      if (Date.now() > deadline) throw new Error(`Store busy: ${name}. Check for a stale lock after an interrupted process.`);
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
+  }
+  try {
+    const { value, result } = await change(await readJson(name, fallback));
+    await writeJson(name, value);
+    return result;
+  } finally { await rmdir(lock); }
+}
+
+export const readRecords = readJson;
+
+export async function removeUpload(storedName: string): Promise<void> {
+  if (storedName !== basename(storedName) || storedName.includes('..')) throw new Error('Invalid file name.');
+  await unlink(join(UPLOADS, storedName)).catch((error: NodeJS.ErrnoException) => { if (error.code !== 'ENOENT') throw error; });
 }
 
 /* -------------------------------------------------------------- settings */
@@ -199,26 +228,19 @@ export async function getSubmission(id: string): Promise<Submission | undefined>
 export async function addSubmission(
   input: Omit<Submission, 'id' | 'readAt'>,
 ): Promise<Submission> {
-  const all = await listSubmissions();
   const record: Submission = { ...input, id: randomUUID(), readAt: null };
-  await writeJson('submissions.json', [record, ...all]);
-  return record;
+  return changeRecords<Submission[], Submission>('submissions.json', [], (all) => ({ value: [record, ...all], result: record }));
 }
 
 export async function markSubmissionRead(id: string, read: boolean): Promise<void> {
-  const all = await listSubmissions();
-  const next = all.map((s) =>
-    s.id === id ? { ...s, readAt: read ? (s.readAt ?? new Date().toISOString()) : null } : s,
-  );
-  await writeJson('submissions.json', next);
+  await changeRecords<Submission[], void>('submissions.json', [], (all) => ({ value: all.map((s) => s.id === id ? { ...s, readAt: read ? (s.readAt ?? new Date().toISOString()) : null } : s), result: undefined }));
 }
 
 export async function deleteSubmission(id: string): Promise<void> {
-  const all = await listSubmissions();
-  await writeJson(
-    'submissions.json',
-    all.filter((s) => s.id !== id),
-  );
+  await changeRecords<Submission[], void>('submissions.json', [], async (all) => {
+    await Promise.all((all.find((s) => s.id === id)?.files ?? []).map((file) => removeUpload(file.storedName)));
+    return { value: all.filter((s) => s.id !== id), result: undefined };
+  });
 }
 
 /* ----------------------------------------------------------------- files */

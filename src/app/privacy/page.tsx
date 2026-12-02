@@ -99,7 +99,7 @@ export default async function PrivacyPage() {
             <p>
               Your information is seen by the {s.name} staff who handle your inquiry. Where your
               request involves one of our licensed partners (for example a real estate
-              professional, a dealership, or Brinks Home Security for monitoring), we share what
+              professional, a dealership, or a security monitoring provider), we share what
               is needed to arrange that service, and we tell you when we do. We do not share
               information with anyone else unless the law requires it.
             </p>

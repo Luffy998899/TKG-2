@@ -28,7 +28,7 @@ interface Params {
  * excluded here so the build does not also try to prerender them from the
  * generic template.
  */
-const OVERRIDDEN = new Set(['automotive', 'security-smart-home', 'telecommunications']);
+const OVERRIDDEN = new Set(['automotive', 'security-smart-home', 'telecommunications', 'permanent-lighting']);
 
 /** Every other division becomes a static route at build time, from config. */
 export function generateStaticParams() {

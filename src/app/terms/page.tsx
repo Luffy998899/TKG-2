@@ -87,9 +87,9 @@ export default async function TermsPage() {
                 completed through licensed dealership partners.
               </li>
               <li>
-                <strong>Security monitoring.</strong> {s.name} is an authorized dealer of Brinks
-                Home Security. Monitoring services are provided under Brinks&rsquo; own terms,
-                which you will receive before any monitoring agreement starts.
+                <strong>Security monitoring.</strong> Your quotation identifies the monitoring
+                provider and applicable service terms, which you will receive before any
+                monitoring agreement starts.
               </li>
             </ul>
             <p>
@@ -112,9 +112,7 @@ export default async function TermsPage() {
             <h2>Intellectual property</h2>
             <p>
               The {s.name} name, wordmark and the content of this site belong to {s.legalName} or
-              are used with permission. Brinks Home Security and other partner names are the
-              trademarks of their owners and are used to describe our authorised relationship
-              with them.
+              are used with permission. Partner names are trademarks of their respective owners.
             </p>
 
             <h2>Links</h2>

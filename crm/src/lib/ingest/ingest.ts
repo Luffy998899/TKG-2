@@ -63,6 +63,17 @@ const finalizeSchema = z.object({
 
 type Verified = { ok: true; body: unknown } | { ok: false; response: Response };
 
+/** Owner-only website quote editor calls this via its authenticated server proxy. */
+export async function handleCustomerLookup(request: Request) {
+  const checked = await verified(request);
+  if (!checked.ok) return checked.response;
+  const input = z.object({ purpose: z.literal('customer-lookup'), q: z.string().trim().min(2).max(100), nonce: z.string().uuid() }).safeParse(checked.body);
+  if (!input.success) return json(400, { error: 'Invalid customer search.' });
+  const { data, error } = await serviceDb().from('customers').select('id, full_name, email, address, city').is('deleted_at', null).ilike('full_name', `%${input.data.q}%`).order('full_name').limit(20);
+  if (error) return json(503, { error: 'Customer search unavailable.' });
+  return json(200, { customers: data });
+}
+
 /** Size cap, signature, timestamp window, replay guard - in that order. */
 async function verified(request: Request): Promise<Verified> {
   const keys = secrets();

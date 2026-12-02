@@ -106,7 +106,7 @@ export default async function SecurityPage() {
             <span className="text-accent-bright">
               <securityMarks.shield width={16} height={16} />
             </span>
-            Authorized Brinks Home Security Dealer
+            Home Security & Smart Automation
           </span>
 
           <h1 className="mt-6 max-w-[18ch] font-display text-[clamp(2.5rem,9vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-paper">

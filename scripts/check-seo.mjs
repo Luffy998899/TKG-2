@@ -1,15 +1,35 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve, sep } from 'node:path';
 
 // Validate rendered output, including metadata inheritance and JSON-LD. Run
 // against a local production server before release, then the deployed website.
-const base = new URL(process.argv[2] ?? 'http://127.0.0.1:3000');
-const output = process.argv[3];
+const offline = process.argv.includes('--offline');
+const args = process.argv.slice(2).filter((arg) => arg !== '--offline');
+const base = new URL(args[0] ?? 'http://127.0.0.1:3000');
+const output = args[1];
 const errors = [];
 const warnings = [];
 const decode = (value = '') => value.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const attributes = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)].map((match) => [match[1], decode(match[2])]));
 const text = (html) => decode(html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim());
 const fetchPage = async (path) => {
+  if (offline) {
+    // Inspect the exact HTML produced by next build when loopback HTTP is unavailable.
+    const pathname = new URL(path, base).pathname;
+    const image = /\.(?:png|jpe?g|webp|svg)$/i.test(pathname);
+    const directory = resolve(image ? 'public' : '.next/server/app');
+    const filename = pathname === '/' ? 'index.html' : image ? pathname.slice(1) : `${pathname.slice(1)}${['/sitemap.xml', '/robots.txt', '/llms.txt'].includes(pathname) ? '.body' : '.html'}`;
+    const file = resolve(directory, filename);
+    if (!file.startsWith(`${directory}${sep}`)) throw new Error('Invalid build file path.');
+    try {
+      const bytes = await readFile(file);
+      const type = image ? `image/${pathname.endsWith('.svg') ? 'svg+xml' : pathname.split('.').pop()}` : 'text/html';
+      return { response: new Response(bytes, { headers: { 'Content-Type': type } }), html: image ? '' : bytes.toString('utf8') };
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      return { response: new Response('Missing prerendered file', { status: 404 }), html: '' };
+    }
+  }
   const response = await fetch(new URL(path, base), { signal: AbortSignal.timeout(20000) });
   return { response, html: await response.text() };
 };
@@ -26,7 +46,7 @@ const fail = (path, message) => errors.push(`${path}: ${message}`);
 
 async function check(url) {
   const path = new URL(url).pathname;
-  if (/^\/(?:crm|admin|api)(?:\/|$)/.test(path)) return fail(path, 'Private page appears in the public sitemap.');
+  if (/^\/(?:crm|admin|api|quotes)(?:\/|$)/.test(path)) return fail(path, 'Private page appears in the public sitemap.');
   const { response, html } = await fetchPage(path);
   if (response.status !== 200) return fail(path, `HTTP ${response.status}`);
   pageIds.set(path, new Set([...html.matchAll(/\bid="([^"]*)"/g)].map((match) => decode(match[1]))));
@@ -120,8 +140,8 @@ const { response: llmsResponse, html: llms } = await fetchPage('/llms.txt');
 if (!llmsResponse.ok || !llms.includes(`${productionOrigin}/services/`)) fail('/llms.txt', 'Public service guide is missing.');
 const { response: queryResponse, html: queryHtml } = await fetchPage('/careers?role=sales-representative');
 if (!queryResponse.ok || !queryHtml.includes(`rel="canonical" href="${productionOrigin}/careers"`)) fail('/careers?role=sales-representative', 'Application query must canonicalize to /careers.');
-const result = { checkedAt: new Date().toISOString(), base: base.origin, pages: pages.sort((a, b) => a.path.localeCompare(b.path)), errors, warnings };
+const result = { checkedAt: new Date().toISOString(), mode: offline ? 'prerendered-files' : 'http', base: base.origin, pages: pages.sort((a, b) => a.path.localeCompare(b.path)), errors, warnings };
 if (output) await writeFile(output, `${JSON.stringify(result, null, 2)}\n`);
-console.log(`SEO checks: ${pages.length} public pages, ${errors.length} errors, ${warnings.length} editorial warnings.`);
+console.log(`SEO checks${offline ? ' (prerendered files)' : ''}: ${pages.length} public pages, ${errors.length} errors, ${warnings.length} editorial warnings.`);
 for (const message of [...errors, ...warnings]) console.log(message);
 process.exitCode = errors.length ? 1 : 0;

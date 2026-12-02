@@ -21,6 +21,7 @@ export const TABS: Item[] = [
 
 /** Everything under "More" on a phone; listed in full in the desktop sidebar. */
 export const MORE_ITEMS: Item[] = [
+  { href: '/customers', label: 'Customers', icon: Users },
   { href: '/tasks', label: 'Tasks', icon: ListChecks },
   { href: '/notifications', label: 'Notifications', icon: Bell },
   { href: '/commissions', label: 'Commissions', icon: Wallet },

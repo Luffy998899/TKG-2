@@ -257,7 +257,8 @@ function fieldSchema(field: FieldConfig): z.ZodTypeAny {
       return base.refine((v) => v === '' || values.includes(v), 'Choose one of the options.');
     }
     case 'checkbox-group': {
-      const arr = z.array(z.string());
+      const allowed = (field.options ?? []).map((option) => option.value);
+      const arr = z.array(z.string().refine((value) => allowed.includes(value), 'Choose one of the options.'));
       return required ? arr.min(1, 'Select at least one option.') : arr;
     }
     case 'textarea': {
@@ -293,7 +294,7 @@ function fieldSchema(field: FieldConfig): z.ZodTypeAny {
       return z
         .custom<FileList | undefined>()
         .superRefine((value, ctx) => {
-          const files = value instanceof FileList ? Array.from(value) : [];
+          const files = typeof FileList !== 'undefined' && value instanceof FileList ? Array.from(value) : [];
 
           if (files.length === 0) {
             if (required) {

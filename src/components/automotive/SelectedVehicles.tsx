@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { selectedVehicles, SOURCING_DISCLAIMER } from '@/config/automotive';
 import { imageSizes } from '@/lib/images';
 import { Reveal } from '@/components/Reveal';
+import { listVehicles } from '@/lib/quotations';
 
 /**
  * Partner-supplied vehicles.
@@ -16,8 +17,9 @@ import { Reveal } from '@/components/Reveal';
  * referrer here, and a listings grid is exactly where a visitor would
  * otherwise assume it is the seller.
  */
-export function SelectedVehicles() {
-  if (selectedVehicles.length === 0) return null;
+export async function SelectedVehicles() {
+  const vehicles = [...selectedVehicles, ...(await listVehicles()).filter((vehicle) => ['available', 'reserved'].includes(vehicle.status))];
+  if (vehicles.length === 0) return null;
 
   return (
     <section aria-labelledby="vehicles-heading" className="border-t border-line bg-paper-sunk">
@@ -32,7 +34,7 @@ export function SelectedVehicles() {
         </Reveal>
 
         <Reveal as="ul" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {selectedVehicles.map((vehicle) => (
+          {vehicles.map((vehicle) => (
             <li key={vehicle.id} data-reveal className="card flex h-full flex-col overflow-hidden">
               <div className="frame aspect-[16/10] w-full rounded-none">
                 {vehicle.image ? (
@@ -56,6 +58,7 @@ export function SelectedVehicles() {
                     <span className="counter shrink-0">{vehicle.year}</span>
                   </div>
                   <p className="mt-2 text-body font-semibold text-accent-ink">{vehicle.price}</p>
+                  {'status' in vehicle && vehicle.status === 'reserved' ? <p className="mt-2 text-caption font-semibold text-ink-soft">Reserved</p> : null}
                   <dl className="mt-4 grid gap-1 text-caption text-ink-soft">
                     <div className="flex gap-2">
                       <dt className="text-ink-mute">Mileage</dt>

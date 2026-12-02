@@ -8,7 +8,7 @@ import { serviceGuides, guidePath } from '@/config/service-guides';
 import { themeVars } from '@/config/theme';
 import { ArrowIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMetadata('Home & Business Service Planning Guides', 'Practical TKG guides for security, internet, vehicle sourcing, realtor referrals, moving, cleaning, staffing and business marketing in BC.', '/guides');
+export const metadata: Metadata = pageMetadata('Home & Business Service Planning Guides', 'Plan lighting, security, internet, moving, cleaning and business services in BC. Read TKG checklists before requesting your property or service quotation.', '/guides');
 
 export default function GuidesPage() {
   return (
@@ -25,7 +25,7 @@ export default function GuidesPage() {
           <nav aria-label="Breadcrumb" className="mb-8 text-caption text-ink-mute"><Link href="/" className="underline underline-offset-4">Home</Link><span aria-hidden> / </span><span>Planning guides</span></nav>
           <p className="eyebrow">Plan with TKG Ventures</p>
           <h1 className="display-1 mt-5 max-w-[19ch]">Know what to ask before you book.</h1>
-          <p className="mt-6 max-w-prose text-lead text-ink-soft">Practical checklists for our eight home and business services. Understand the scope, gather the details and start a more useful conversation with the team.</p>
+          <p className="mt-6 max-w-prose text-lead text-ink-soft">Practical checklists for our home and business services. Understand the scope, gather the details and start a more useful conversation with the team.</p>
           <p className="mt-4 max-w-prose text-body text-ink-mute">Serving the Lower Mainland and Fraser Valley, BC. Availability and the final scope are confirmed for each inquiry.</p>
         </div>
       </section>

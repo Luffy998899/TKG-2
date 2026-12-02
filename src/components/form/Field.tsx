@@ -38,6 +38,7 @@ export function Field({
 
   const shared = {
     id: controlId,
+    'aria-required': field.required || undefined,
     'aria-invalid': error ? (true as const) : undefined,
     'aria-describedby': describedBy,
     className: 'field-control',
@@ -74,7 +75,7 @@ export function Field({
 
       case 'radio':
         return (
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div role="radiogroup" aria-label={field.label} aria-required={field.required || undefined} aria-invalid={error ? true : undefined} aria-describedby={describedBy} className="grid gap-2 sm:grid-cols-2">
             {field.options?.map((option) => (
               <label
                 key={option.value}
@@ -85,6 +86,7 @@ export function Field({
                   value={option.value}
                   {...register(field.name)}
                   aria-describedby={describedBy}
+                  required={field.required}
                   className="h-[18px] w-[18px] shrink-0 accent-[rgb(var(--accent))]"
                 />
                 <span>{option.label}</span>
@@ -106,6 +108,7 @@ export function Field({
                   value={option.value}
                   {...register(field.name)}
                   aria-describedby={describedBy}
+                  aria-invalid={error ? true : undefined}
                   className="h-[18px] w-[18px] shrink-0 rounded accent-[rgb(var(--accent))]"
                 />
                 <span>{option.label}</span>
@@ -205,6 +208,7 @@ export function Field({
   const labelText = (
     <>
       {field.label}
+      {field.required ? <span className="sr-only"> (required)</span> : null}
       {field.required ? (
         <span className="text-danger" aria-hidden>
           {' '}
@@ -245,7 +249,7 @@ export function Field({
 
   if (isGroup) {
     return (
-      <fieldset className={field.span === 'half' ? 'sm:col-span-1' : 'sm:col-span-2'}>
+      <fieldset aria-invalid={error ? true : undefined} aria-describedby={describedBy} className={field.span === 'half' ? 'sm:col-span-1' : 'sm:col-span-2'}>
         <legend className="field-label mb-2">{labelText}</legend>
         {body}
       </fieldset>

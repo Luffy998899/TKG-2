@@ -34,11 +34,11 @@ export const site = {
    * unrelated-looking service pages.
    */
   positioning:
-    'One company for your home, your family and your business. Eight service divisions, one team, one number to call.',
+    'One company for your home, your family and your business. One team, one number to call.',
 
   /** Longer form, used where the divisions need naming explicitly. */
   descriptionLong:
-    'TKG Ventures Ltd is an umbrella company operating eight service divisions: automotive, real estate, security & smart home, moving & delivery, cleaning, staffing, telecommunications and business services.',
+    'TKG Ventures Ltd operates service divisions including permanent outdoor lighting, automotive, real estate, security & smart home, moving & delivery, cleaning, staffing, telecommunications and business services.',
 
   /**
    * Used for absolute OG/canonical URLs and sitemap.xml.
@@ -80,9 +80,9 @@ export const site = {
    */
   seo: {
     homeTitle:
-      'TKG Ventures Ltd | Home & Business Services in BC',
+      'TKG Ventures | Permanent Lighting & Home Services in BC',
     homeDescription:
-      'Home security, internet & TV, moving, cleaning and staffing in the Lower Mainland and Fraser Valley, BC. Explore TKG services and request a quote.',
+      'Permanent outdoor lighting, Christmas lighting, home security and business services in the Lower Mainland and Fraser Valley. Get your personal TKG quotation.',
     /** Suffix on every other page title: the name and the province, consistently. */
     titleSuffix: 'TKG Ventures',
   },

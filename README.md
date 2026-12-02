@@ -1,9 +1,9 @@
 # TKG Ventures
 
-Marketing site for TKG Ventures — an umbrella company with eight service divisions.
-The homepage is a dark, scroll-driven WebGL journey over a full-bleed
-photograph; every division has its own page, its own colour, its own photography
-and its own inquiry form.
+Marketing site for TKG Ventures, with permanent outdoor lighting and eight other
+service divisions. The homepage promotes lighting and retains access to the
+other services. Each division has its own page and inquiry form; the owner can
+manage quotations, lighting photography and partner vehicle listings.
 
 **Stack:** Next.js 14 (App Router) · TypeScript · Tailwind CSS · Three.js via
 @react-three/fiber + drei · GSAP ScrollTrigger + Lenis · react-hook-form + zod.
@@ -693,3 +693,15 @@ by the `improve-animations` workflow: press-feedback fixes, an interruptible
 header dropdown, the mobile sheet entrance, the FAQ reveal, hover gating for
 touch, reduced-motion feedback and the form success entrance. Each plan is
 self-contained and records what changed and how to feel-check it.
+# Lighting, quotations and vehicle management
+
+The December 2026 implementation adds lighting at `/services/permanent-lighting`,
+owner quotation editing at `/admin/quotations`, TKG installation-photo uploads at
+`/admin/lighting` and partner vehicle management at `/admin/inventory`.
+Customer accounts are separate from Leads at `/crm/customers`.
+
+Read [the implementation handoff](plans/2026-12-02-implementation-handoff.md)
+for payment setup, deployment requirements, known verification blockers and
+the exact completed functionality. Run `node scripts/check-quotations.cjs`
+for isolated storage, quotation and mocked payment checks; it never sends real
+notifications or payments.

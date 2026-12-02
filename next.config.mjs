@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: { serverActions: { bodySizeLimit: '10mb' } },
   /*
    * Build a self-contained server into .next/standalone.
    *
@@ -24,6 +25,13 @@ const nextConfig = {
           // with no persistent disk. See src/app/api/inquiry/route.ts.
           { exclude: ['error', 'warn', 'info'] }
         : false,
+  },
+  async headers() {
+    return [{ source: '/quotes/:path*', headers: [
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+      { key: 'Cache-Control', value: 'private, no-store' },
+      { key: 'Referrer-Policy', value: 'same-origin' },
+    ] }];
   },
   async redirects() {
     return [

@@ -113,6 +113,7 @@ const crmCalls = () => calls.filter((c) => c.url === CRM);
 const emailSubject = () => JSON.parse(calls.find((c) => c.url === 'https://api.resend.com/emails').body).subject;
 
 const lead = { name: 'Test Customer', email: 'test@example.com', phone: '604-555-0100', propertyType: 'house', systems: ['alarm'], jobType: 'new-install', address: '1 Test St, Surrey, BC' };
+const cleaningLead = { ...lead, serviceType: 'residential', frequency: 'one-off' };
 
 test('a careers application is NEVER sent to the CRM, and its email is unchanged', async () => {
   crmMode = 'ok';
@@ -145,7 +146,7 @@ test('a division inquiry is sent once, HMAC-signed over timestamp + body', async
 
 test('the general contact form is sent too', async () => {
   crmMode = 'ok';
-  await submit('page:contact', { name: 'X', email: 'x@example.com', division: 'general', details: 'Hello there, a question.' });
+  await submit('page:contact', { name: 'Test Contact', email: 'x@example.com', division: 'general', details: 'Hello there, a question.' });
   assert.equal(crmCalls().length, 1);
 });
 
@@ -161,7 +162,7 @@ test('CRM down: the customer still gets ok, within the 4 s budget, and the email
 
 test('CRM hanging: every attempt is cut off, the whole thing stays inside ~4 s', async () => {
   crmMode = 'slow';
-  const result = await submit('division:cleaning', lead);
+  const result = await submit('division:cleaning', cleaningLead);
   assert.equal(result.json.ok, true);
   assert.ok(result.ms < 5000, `took ${result.ms} ms`);
   assert.match(emailSubject(), /^\[NOT IN CRM\] /);
@@ -169,10 +170,10 @@ test('CRM hanging: every attempt is cut off, the whole thing stays inside ~4 s',
 
 test('a 5xx is retried; a 4xx is not', async () => {
   crmMode = 'error500';
-  await submit('division:cleaning', lead);
+  await submit('division:cleaning', cleaningLead);
   assert.equal(crmCalls().length, 3);
   crmMode = 'refuse422';
-  await submit('division:cleaning', lead);
+  await submit('division:cleaning', cleaningLead);
   assert.equal(crmCalls().length, 1);
   assert.match(emailSubject(), /^\[NOT IN CRM\] /);
 });
@@ -180,7 +181,7 @@ test('a 5xx is retried; a 4xx is not', async () => {
 test('attachments go to the single-use upload URL after the response, then finalize', async () => {
   crmMode = 'ok';
   const pdf = new File([new TextEncoder().encode('%PDF-1.7 test')], 'bill.pdf', { type: 'application/pdf' });
-  const values = { ...lead, billUpload: { name: 'bill.pdf', type: 'application/pdf', size: pdf.size } };
+  const values = { ...lead, accountType: 'home', lookingFor: 'internet', currentProvider: 'none', billUpload: { name: 'bill.pdf', type: 'application/pdf', size: pdf.size } };
   const result = await submit('division:telecommunications', values, [pdf]);
   assert.equal(result.status, 200);
   // Background upload: give it a moment.
@@ -198,7 +199,7 @@ test('with the CRM variables unset the site behaves exactly as before', async ()
   const saved = process.env.CRM_INGEST_URL;
   delete process.env.CRM_INGEST_URL;
   try {
-    const result = await submit('division:cleaning', lead);
+    const result = await submit('division:cleaning', cleaningLead);
     assert.equal(result.status, 200);
     assert.equal(crmCalls().length, 0);
     assert.ok(!emailSubject().startsWith('[NOT IN CRM]'));

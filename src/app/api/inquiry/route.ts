@@ -1,13 +1,14 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
-import { addSubmission, saveUpload, type StoredFile } from '@/lib/store';
+import { addSubmission, saveUpload, removeUpload, type StoredFile } from '@/lib/store';
 import { humanise, present, renderInquiryEmail, topicOf } from '@/lib/inquiry-email';
 import { divisions } from '@/config/divisions';
 import { contactForm, quoteForm } from '@/config/general-forms';
 import { applicationForm } from '@/config/careers';
 import { sourcingForm, sellingForm } from '@/config/automotive';
 import type { FormConfig } from '@/lib/form-schema';
+import { buildSchema, defaultValues, resolveFields, fileLimitBytes, MAX_REQUEST_BYTES } from '@/lib/form-schema';
 
 /**
  * Form intake. Every form on the site posts here.
@@ -341,11 +342,13 @@ async function webhook(record: unknown) {
   const url = process.env.INQUIRY_WEBHOOK_URL;
   if (!url) return;
   try {
-    await fetch(url, {
+    const response = await fetch(url, {
       method: 'POST',
+      signal: AbortSignal.timeout(8_000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(record),
     });
+    if (!response.ok) throw new Error(`Webhook refused: ${response.status}`);
   } catch (error) {
     console.error('[inquiry] webhook failed', error);
   }
@@ -411,6 +414,7 @@ async function email(
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(8_000),
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
@@ -437,7 +441,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'Invalid request body.' }, { status: 400 });
   }
 
-  const values = payload.values ?? {};
+  if (!payload || typeof payload !== 'object' || typeof payload.source !== 'string' || !payload.values || typeof payload.values !== 'object' || Array.isArray(payload.values)) {
+    return NextResponse.json({ ok: false, error: 'Malformed inquiry.' }, { status: 400 });
+  }
+  const values = payload.values;
 
   // Honeypot: a real person leaves this empty. Return 200 so a bot cannot tell
   // it was caught, but store nothing.
@@ -447,9 +454,28 @@ export async function POST(request: Request) {
 
   // The client validates against the same config, but a route must never
   // trust the client.
-  if (!payload.source || typeof values !== 'object') {
-    return NextResponse.json({ ok: false, error: 'Malformed inquiry.' }, { status: 400 });
+  const config = payload.source === 'page:contact' ? contactForm
+    : payload.source === 'page:quote' ? quoteForm
+    : payload.source === 'automotive:sourcing' ? sourcingForm
+    : payload.source === 'automotive:selling' ? sellingForm
+    : /^careers:[a-z0-9-]+$/.test(payload.source) ? applicationForm
+    : divisions.find((division) => payload.source === `division:${division.slug}`)?.form;
+  if (!config || JSON.stringify(values).length > 64_000 || files.length > 12 || files.reduce((sum, file) => sum + file.size, 0) > MAX_REQUEST_BYTES) {
+    return NextResponse.json({ ok: false, error: 'Invalid inquiry or upload size.' }, { status: 400 });
   }
+  // FileList is browser-only; validate scalar fields here and actual files below.
+  const fileFields = resolveFields(config).filter((field) => field.type === 'file');
+  const scalarConfig = { ...config, fields: config.fields.filter((field) => field.type !== 'file') };
+  const checked = buildSchema(scalarConfig).safeParse({ ...defaultValues(scalarConfig), ...values });
+  if (!checked.success) return NextResponse.json({ ok: false, error: checked.error.issues[0]?.message ?? 'Please check your details.' }, { status: 400 });
+  for (const field of fileFields) {
+    const picked = files.filter((file) => fieldFor(values, file.name) === field.name);
+    const accepted = (field.accept ?? '').split(',').map((ext) => ext.trim().toLowerCase()).filter(Boolean);
+    if (picked.length > (field.multiple ? (field.maxFiles ?? 6) : 1) || picked.some((file) => file.size > fileLimitBytes(field) || (accepted.length > 0 && !accepted.some((ext) => file.name.toLowerCase().endsWith(ext))))) {
+      return NextResponse.json({ ok: false, error: `Please check the files for ${field.label}.` }, { status: 400 });
+    }
+  }
+  if (files.some((file) => !fileFields.some((field) => fieldFor(values, file.name) === field.name))) return NextResponse.json({ ok: false, error: 'Unexpected attachment.' }, { status: 400 });
 
   const stored: StoredFile[] = [];
   for (const file of files) {
@@ -467,6 +493,7 @@ export async function POST(request: Request) {
       // about. A failed WRITE is ours, and must not lose the rest of the
       // inquiry - the values still go through, minus the attachment.
       if (error instanceof Error && /not accepted/.test(error.message)) {
+        await Promise.all(stored.map((saved) => removeUpload(saved.storedName)));
         return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
       }
       console.error('[inquiry] could not store an upload', error);
@@ -474,11 +501,13 @@ export async function POST(request: Request) {
   }
 
   // Never persist the honeypot field itself.
-  const { company_website: _honeypot, ...clean } = values;
+  const { company_website: _honeypot, ...clean } = checked.data;
+  for (const field of fileFields) if (values[field.name]) clean[field.name] = values[field.name];
+  if (typeof values.attachmentsNotSent === 'string') clean.attachmentsNotSent = values.attachmentsNotSent.slice(0, 4000);
 
   const submission = {
     source: payload.source,
-    submittedAt: payload.submittedAt ?? new Date().toISOString(),
+    submittedAt: new Date().toISOString(),
     values: clean,
     files: stored,
   };

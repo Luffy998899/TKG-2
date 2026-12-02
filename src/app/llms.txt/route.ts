@@ -23,7 +23,7 @@ export function GET() {
     '## Security equipment and installation',
     ...products.map((product) => `- [${product.name}](${absolute(productPath(product.slug))}): ${product.tagline}`), '',
     '## Planning guides',
-    `- [All service guides](${absolute('/guides')}): Practical planning help for all eight divisions.`,
+    `- [All service guides](${absolute('/guides')}): Practical planning help for all ${divisions.length} service divisions.`,
     ...serviceGuides.map((guide) => `- [${guide.title}](${absolute(guidePath(guide.slug))}): ${guide.description}`), '',
     '## Policies',
     `- [Privacy](${absolute('/privacy')})`,

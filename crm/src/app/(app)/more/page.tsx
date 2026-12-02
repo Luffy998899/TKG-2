@@ -37,6 +37,7 @@ export default async function MorePage() {
         ))}
       </div>
       <div className="mt-6">
+        {who.is_admin ? <p className="mb-5"><a href="/admin/quotations" className="inline-flex min-h-12 items-center rounded-xl border border-line px-4 font-medium">Quotations & website inventory</a></p> : null}
         <SignOutButton />
       </div>
     </>

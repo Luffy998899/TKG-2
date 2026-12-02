@@ -164,6 +164,7 @@ export function AddressAutocomplete({
         aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
         aria-invalid={invalid ? true : undefined}
+        aria-required={field.required || undefined}
         aria-describedby={describedBy}
         // Our list, not the browser's - see the note above.
         autoComplete="off"

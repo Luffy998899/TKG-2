@@ -98,12 +98,13 @@ export function serviceJsonLd(slug: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': `${abs(divisionPath(division.slug))}#service`,
     name: `${division.name} | ${site.name}`,
     serviceType: division.name,
     description: division.summary,
     url: abs(divisionPath(division.slug)),
     provider: { '@id': `${site.url}#organization` },
-    areaServed: site.serviceArea.map((area) => ({ '@type': 'Place', name: area })),
+    areaServed: site.serviceArea.map((area) => ({ '@type': 'Place', name: `${area}, BC, Canada` })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `${division.name} services`,
