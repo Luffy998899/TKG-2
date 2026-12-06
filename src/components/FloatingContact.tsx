@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useContactDockHidden } from '@/lib/useContactDockHidden';
 import { useContact } from '@/components/SiteProvider';
 import { PhoneIcon, WhatsAppIcon } from '@/components/icons';
 
@@ -22,22 +22,7 @@ import { PhoneIcon, WhatsAppIcon } from '@/components/icons';
  */
 export function FloatingContact() {
   const { site, tel: telHref, wa: waHref } = useContact();
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    const onFocusIn = (event: FocusEvent) => {
-      const el = event.target as HTMLElement | null;
-      if (!el) return;
-      setHidden(['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
-    };
-    const onFocusOut = () => setHidden(false);
-    document.addEventListener('focusin', onFocusIn);
-    document.addEventListener('focusout', onFocusOut);
-    return () => {
-      document.removeEventListener('focusin', onFocusIn);
-      document.removeEventListener('focusout', onFocusOut);
-    };
-  }, []);
+  const hidden = useContactDockHidden();
 
   return (
     <div
@@ -45,7 +30,7 @@ export function FloatingContact() {
         'fixed right-[var(--shell-x)] z-40 flex flex-col items-end gap-3',
         'bottom-[calc(6.5rem+env(safe-area-inset-bottom))] lg:bottom-8',
         'transition-[opacity,transform] duration-300 ease-out-soft',
-        hidden ? 'pointer-events-none translate-y-4 opacity-0' : 'translate-y-0 opacity-100',
+        hidden ? 'invisible pointer-events-none translate-y-4 opacity-0' : 'translate-y-0 opacity-100',
       ].join(' ')}
     >
       {/* Call: secondary here, because the header and the sticky bar already

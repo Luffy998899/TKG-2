@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useContactDockHidden } from '@/lib/useContactDockHidden';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useContact } from '@/components/SiteProvider';
 import { PhoneIcon, WhatsAppIcon, ArrowIcon } from '@/components/icons';
 
@@ -14,30 +15,16 @@ import { PhoneIcon, WhatsAppIcon, ArrowIcon } from '@/components/icons';
  * covers the field the user is typing into.
  */
 export function StickyCTA() {
+  const lighting = usePathname() === '/services/permanent-lighting';
   const { site, tel: telHref, wa: waHref } = useContact();
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    const onFocusIn = (e: FocusEvent) => {
-      const el = e.target as HTMLElement | null;
-      if (!el) return;
-      setHidden(['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
-    };
-    const onFocusOut = () => setHidden(false);
-    document.addEventListener('focusin', onFocusIn);
-    document.addEventListener('focusout', onFocusOut);
-    return () => {
-      document.removeEventListener('focusin', onFocusIn);
-      document.removeEventListener('focusout', onFocusOut);
-    };
-  }, []);
+  const hidden = useContactDockHidden();
 
   return (
     <div
       className={[
         'fixed inset-x-0 bottom-0 z-40 lg:hidden',
         'transition-transform duration-300 ease-out-soft',
-        hidden ? 'translate-y-full' : 'translate-y-0',
+        hidden ? 'invisible pointer-events-none translate-y-full' : 'translate-y-0',
       ].join(' ')}
       style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
     >
@@ -73,7 +60,7 @@ export function StickyCTA() {
             Contact
           </Link>
           <Link
-            href="/quote"
+            href={lighting ? '#lighting-consultation' : '/quote'}
             data-cta="quote"
             className="flex flex-[1.3] items-center justify-center rounded-card bg-ink px-3 py-2.5 text-caption font-semibold text-paper transition-transform duration-150 ease-out-soft active:scale-[0.97]"
           >

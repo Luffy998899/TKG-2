@@ -54,6 +54,8 @@ export function InquiryForm({
   /** Files left off the last submission because they did not fit. */
   const [dropped, setDropped] = useState<DroppedFile[]>([]);
   const statusRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [showValidation, setShowValidation] = useState(false);
 
   const {
     register,
@@ -72,6 +74,7 @@ export function InquiryForm({
 
   const onSubmit = handleSubmit(async (values) => {
     setStatus('submitting');
+    setShowValidation(false);
     setMessage(null);
 
     try {
@@ -92,6 +95,11 @@ export function InquiryForm({
       // outcome and a keyboard user lands somewhere sensible.
       requestAnimationFrame(() => statusRef.current?.focus());
     }
+  }, () => {
+    setShowValidation(true);
+    setStatus('idle');
+    setMessage(null);
+    requestAnimationFrame(() => statusRef.current?.focus());
   });
 
   /* ---------------------------------------------------------- success view */
@@ -133,7 +141,7 @@ export function InquiryForm({
 
   /* ------------------------------------------------------------- form view */
   return (
-    <form onSubmit={onSubmit} noValidate className={`card p-6 md:p-10 ${className ?? ''}`}>
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={status === 'submitting'} className={`card p-6 md:p-10 ${className ?? ''}`}>
       <h3 className="display-3">{form.title}</h3>
       <p className="mt-2 max-w-prose text-body text-ink-soft">{form.intro}</p>
 
@@ -171,8 +179,15 @@ export function InquiryForm({
         tabIndex={-1}
         role="status"
         aria-live="polite"
-        className="mt-8 focus:outline-none"
+        className="mt-8 scroll-mt-28 focus:outline-none"
       >
+        {showValidation && Object.keys(errors).length > 0 ? <div className="mb-5 rounded-2xl border border-danger/30 bg-danger/[0.06] p-4 text-caption text-danger">
+          <p className="font-semibold">Please check these details before sending:</p>
+          <ul className="mt-2 space-y-2">{fields.filter((field) => errors[field.name]).map((field) => <li key={field.name}><button type="button" className="min-h-11 text-left underline underline-offset-4" onClick={() => {
+            const input = formRef.current?.elements.namedItem(field.name);
+            if (input instanceof HTMLElement) { input.focus(); input.scrollIntoView({ block: 'center' }); }
+          }}>{field.label}: {String(errors[field.name]?.message ?? 'Please check this field.')}</button></li>)}</ul>
+        </div> : null}
         {status === 'error' && message ? (
           <p className="mb-4 flex items-start gap-2 rounded-2xl border border-danger/30 bg-danger/[0.06] p-4 text-caption text-danger">
             <AlertIcon width={16} height={16} className="mt-0.5 shrink-0" />

@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+.lighting-hero {
+  background-image: radial-gradient(ellipse at 95% 10%, #67408538, transparent 55%), radial-gradient(ellipse at 5% 80%, #197e7730, transparent 50%);
+}
+.lighting-spectrum { background: linear-gradient(90deg, #ffe1a1, #ef89a9, #b7a0ff, #77dacc); }
+.lighting-hero-word { color: #edc994; }
+.lighting-preview [aria-pressed="true"].btn { border-color: rgb(var(--accent)); background: rgb(var(--accent-soft)); color: rgb(var(--accent-ink)); }
+.field-control { scroll-margin-block: 8rem; }
+
 /* ==================================================================
    TOKENS
 

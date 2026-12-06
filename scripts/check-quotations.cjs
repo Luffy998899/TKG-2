@@ -64,32 +64,17 @@ function load(file) {
   const checkout = load('src/app/api/quotes/[token]/checkout/route.ts');
   const originalFetch = global.fetch;
   process.env.STRIPE_SECRET_KEY = 'sk_test_synthetic'; process.env.STRIPE_WEBHOOK_SECRET = 'whsec_synthetic';
-  let created = 0;
-  global.fetch = async (url, options) => {
-    assert.ok(String(url).startsWith('https://api.stripe.com/'));
-    if (options.method === 'POST') {
-      created += 1; assert.equal(options.body.get('line_items[0][price_data][unit_amount]'), '525');
-      return TestResponse.json({ id: 'cs_test_synthetic', url: 'https://checkout.stripe.com/c/test-synthetic' });
-    }
-    return TestResponse.json({ status: 'open', url: 'https://checkout.stripe.com/c/test-synthetic' });
-  };
-  const checkoutRequest = () => new Request('http://test.local/api/checkout', { method: 'POST', headers: { Origin: 'http://test.local' } });
-  assert.equal((await checkout.POST(checkoutRequest(), context)).status, 200);
-  assert.equal((await checkout.POST(checkoutRequest(), context)).status, 200);
-  assert.equal(created, 1, 'repeated payment clicks reuse an open checkout');
-  global.fetch = originalFetch;
-  const webhook = load('src/app/api/stripe/webhook/route.ts');
-  const event = { id: 'evt_test_synthetic', type: 'checkout.session.completed', data: { object: { id: 'cs_test_synthetic', payment_status: 'paid', currency: 'cad', amount_total: 525, metadata: { quotation_id: apiQuote.id, version: String(apiQuote.version) } } } };
-  const webhookRequest = (value, timestamp = Math.floor(Date.now() / 1000), valid = true) => {
-    const body = JSON.stringify(value);
-    const digest = require('node:crypto').createHmac('sha256', process.env.STRIPE_WEBHOOK_SECRET).update(`${timestamp}.${body}`).digest('hex');
-    return new Request('http://test.local/api/stripe/webhook', { method: 'POST', headers: { 'stripe-signature': `t=${timestamp},v1=${valid ? digest : '0'.repeat(64)}` }, body });
-  };
-  assert.equal((await webhook.POST(webhookRequest(event, undefined, false))).status, 400);
-  assert.equal((await webhook.POST(webhookRequest(event, Math.floor(Date.now() / 1000) - 600))).status, 400);
-  assert.equal((await webhook.POST(webhookRequest(event))).status, 200);
-  assert.equal((await webhook.POST(webhookRequest(event))).status, 200, 'webhook replay is idempotent');
-  assert.equal((await quotes.publicQuotation(apiQuote.token)).status, 'paid');
+  let paymentCalls = 0;
+  global.fetch = async () => { paymentCalls += 1; throw new Error('No provider should be called'); };
+  try {
+    const checkoutRequest = () => new Request('http://test.local/api/checkout', { method: 'POST', headers: { Origin: 'http://test.local' } });
+    assert.equal((await checkout.POST(checkoutRequest(), context)).status, 410);
+    assert.equal((await checkout.POST(checkoutRequest(), context)).status, 410);
+    const webhook = load('src/app/api/stripe/webhook/route.ts');
+    assert.equal((await webhook.POST(new Request('http://test.local/api/stripe/webhook', { method: 'POST', body: '{}' }))).status, 410);
+    assert.equal(paymentCalls, 0, 'configured credentials must never enable provider calls');
+    assert.equal((await quotes.publicQuotation(apiQuote.token)).status, 'accepted', 'retired payment routes must not change acceptance');
+  } finally { global.fetch = originalFetch; }
   // Reject direct form bypasses before storing or delivering anything.
   const inquiry = load('src/app/api/inquiry/route.ts');
   const inquiryRequest = (value) => new Request('http://test.local/api/inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
@@ -104,5 +89,5 @@ function load(file) {
   await assert.rejects(() => store.openUpload(uploaded.storedName));
   fs.writeFileSync(path.join(temp, 'submissions.json'), '{broken');
   await assert.rejects(() => store.listSubmissions(), SyntaxError, 'corrupt stores must not silently become empty');
-  console.log('PASS: concurrent writes, admin races, cent rounding, discount bounds, quote versions, private drafts, locked acceptance, roofline/deposit bounds, consent and origin checks, mocked Stripe amount/session reuse, webhook signature/timestamp/idempotency, attachment deletion, corrupt-store protection.');
+  console.log('PASS: concurrent writes, admin races, cent rounding, discount bounds, quote versions, private drafts, locked acceptance, roofline/deposit bounds, consent and origin checks, payments disabled despite configured keys, acceptance without payment, attachment deletion, corrupt-store protection.');
 })().catch((error) => { console.error(error); process.exitCode = 1; }).finally(() => { fs.rmSync(temp, { recursive: true, force: true }); });

@@ -17,24 +17,29 @@ export function RooflinePreview({ photo, rooflines, editable = false, onChange, 
   const [brightness, setBrightness] = useState(80);
   const [before, setBefore] = useState(false);
   const [comparison, setComparison] = useState(100);
-  const [newLine, setNewLine] = useState(false);
+  const [drawingMode, setDrawingMode] = useState<'segments' | 'connected'>('segments');
+  const [newLine, setNewLine] = useState(true);
   const [selectedPoint, setSelectedPoint] = useState<[number, number] | null>(null);
   const [positionMessage, setPositionMessage] = useState('');
   const colours = custom ? [custom] : scenes[scene].colours;
   const add = (point: Point) => {
     const copy = rooflines.map((line) => [...line]);
-    if (!copy.length || newLine) { copy.push([point]); setNewLine(false); }
+    if (!copy.length || newLine || (drawingMode === 'segments' && copy[copy.length - 1].length >= 2)) { copy.push([point]); setNewLine(false); }
     else copy[copy.length - 1].push(point);
     onChange?.(copy);
   };
   return <div className="lighting-preview">
-    {editable && onPhoto ? <label className="field-label mb-4 block">House photograph<input className="field-control mt-2" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => { const file = event.target.files?.[0]; if (file) onPhoto(file); }} /></label> : null}
+    {editable && onPhoto ? <label className="field-label mb-4 block">House photograph<input className="field-control mt-2" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => { const file = event.target.files?.[0]; if (file) { setNewLine(true); setSelectedPoint(null); onPhoto(file); } }} /></label> : null}
+    {editable ? <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Roofline drawing mode">
+      <button type="button" className="btn btn-ghost" aria-pressed={drawingMode === 'segments'} onClick={() => { setDrawingMode('segments'); setNewLine(true); }}>Separate segments</button>
+      <button type="button" className="btn btn-ghost" aria-pressed={drawingMode === 'connected'} onClick={() => { setDrawingMode('connected'); setNewLine(true); }}>Connected roofline</button>
+    </div> : null}
     <div className="relative overflow-hidden rounded-2xl bg-night">
       {photo ? <>
         {/* The photograph stays intact; only the marked lights change colour. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={photo} alt="House photograph used for this lighting design" className="block h-auto w-full" />
-        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label={editable ? 'Roofline drawing surface. Use the keyboard controls below as an alternative.' : 'Lighting design overlay'} className="absolute inset-0 h-full w-full" style={{ cursor: editable ? 'crosshair' : undefined, clipPath: editable ? undefined : `inset(0 ${100 - comparison}% 0 0)` }} onPointerDown={editable ? (event) => {
+        <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label={editable ? 'Roofline drawing surface. Use the keyboard controls below as an alternative.' : 'Lighting design overlay'} className="absolute inset-0 h-full w-full" style={{ cursor: editable ? 'crosshair' : undefined, clipPath: editable ? undefined : `inset(0 ${100 - comparison}% 0 0)` }} onClick={editable ? (event) => {
           const rect = event.currentTarget.getBoundingClientRect();
           add({ x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) });
         } : undefined}>
@@ -57,11 +62,12 @@ export function RooflinePreview({ photo, rooflines, editable = false, onChange, 
       </> : <div className="flex min-h-64 items-center justify-center p-8 text-center text-paper"><p>{editable ? 'Choose a clear house photograph, then mark the rooflines.' : 'Your lighting design photograph will appear here.'}</p></div>}
     </div>
     {editable ? <div className="mt-3 space-y-3">
-      <p className="text-caption">Tap each corner of the roofline. Start a new line for a separate roof section.</p>
+      <p className="text-caption" role="status">{drawingMode === 'segments' ? (!newLine && rooflines[rooflines.length - 1]?.length === 1 ? 'Tap the end of this segment. The next tap will start a separate segment.' : 'Tap a start point, then an end point. Each pair makes a separate segment — no unwanted connections.') : 'Tap each corner to extend this roofline. Choose Finish line before marking another roof section.'}</p>
       <div className="flex flex-wrap gap-2">
-        <button className="btn btn-ghost" type="button" onClick={() => setNewLine(true)}>Start new line</button>
-        <button className="btn btn-ghost" type="button" disabled={!rooflines.length} onClick={() => { const copy = rooflines.map((line) => [...line]); copy[copy.length - 1].pop(); onChange?.(copy.filter((line) => line.length)); }}>Undo point</button>
-        <button className="btn btn-ghost" type="button" onClick={() => add({ x: 0.5, y: 0.5 })}>Add point at centre</button>
+        <button className="btn btn-ghost" type="button" disabled={!photo || !rooflines.length || newLine} onClick={() => setNewLine(true)}>Finish line</button>
+        <button className="btn btn-ghost" type="button" disabled={!rooflines.length} onClick={() => { const copy = rooflines.map((line) => [...line]); copy[copy.length - 1].pop(); onChange?.(copy.filter((line) => line.length)); setNewLine(false); setSelectedPoint(null); }}>Undo point</button>
+        <button className="btn btn-ghost" type="button" disabled={!photo} onClick={() => add({ x: 0.5, y: 0.5 })}>Add point at centre</button>
+        <button className="btn btn-ghost" type="button" disabled={!rooflines.length} onClick={() => { onChange?.([]); setNewLine(true); setSelectedPoint(null); }}>Clear rooflines</button>
       </div>
       <details><summary className="cursor-pointer py-3 font-medium">Adjust points with keyboard</summary>
         {rooflines.map((line, i) => <div key={i} className="my-3 flex flex-wrap gap-2">{line.map((point, j) => <button type="button" key={j} aria-pressed={selectedPoint?.[0] === i && selectedPoint?.[1] === j} className="min-h-11 rounded-lg border border-line px-3" onClick={() => setSelectedPoint([i, j])} onKeyDown={(event) => {

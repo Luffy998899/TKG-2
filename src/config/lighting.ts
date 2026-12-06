@@ -18,7 +18,7 @@ export const lightingDivision: Division = {
     { title: 'Show us your property', body: 'Send a photograph and tell us which areas you want to light.' },
     { title: 'Explore your design', body: 'Review a roofline preview and try different colours.' },
     { title: 'Review your quotation', body: 'See measurements, packages, installation scope and warranty terms before accepting.' },
-    { title: 'Arrange installation', body: 'Once the quote and deposit are confirmed, we arrange the next steps with you.' },
+    { title: 'Arrange installation', body: 'Once you accept your quotation, our team will contact you to arrange the next steps. No website payment is required.' },
   ],
   faqs: [
     { question: 'Where do you install lighting?', answer: 'We serve the Lower Mainland and the Fraser Valley. Share your property address so we can confirm availability.' },

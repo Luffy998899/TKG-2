@@ -133,6 +133,31 @@ const run = async (form, values) => {
 
 /* ------------------------------------------------------------ tests */
 
+test('lighting: request with a house JPEG is stored with the photo and property details', async () => {
+  const division = divisions.find((d) => d.slug === 'permanent-lighting');
+  const photo = new File([new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0])], 'IMG_5982.jpeg', { type: 'image/jpeg' });
+  const result = await run({ source: 'division:permanent-lighting', fields: resolveFields(division.form) }, {
+    name: 'Lighting Test', email: 'lighting@example.com', phone: '6045550100',
+    address: '123 Test Street, Surrey, BC', service: 'permanent',
+    details: 'Front of the house', photos: fileList([photo]), company_website: '',
+  });
+  assert.ok(result.id && !result.id.startsWith('unstored-'));
+  assert.equal(sent[0].kind, 'multipart');
+  assert.equal(stored()[0].values.details, 'Front of the house');
+  assert.equal(stored()[0].files[0].originalName, 'IMG_5982.jpeg');
+  assert.deepEqual(result.dropped, []);
+});
+
+test('lighting: invalid required details are rejected before storage', async () => {
+  const before = stored().length;
+  const response = await POST(new Request('http://localhost/api/inquiry', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ source: 'division:permanent-lighting', values: { name: 'Test', email: '', phone: '', address: '', service: 'permanent', details: 'Front of the house' } }),
+  }));
+  assert.equal(response.status, 400);
+  assert.equal(stored().length, before);
+});
+
 test('telecom: a 6 MB PDF is under the 8 MB per-file limit and is sent with the inquiry', async () => {
   const result = await run(telecom(), telecomValues([pdf('bill.pdf', 6 * MB)]));
 

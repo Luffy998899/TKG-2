@@ -20,6 +20,8 @@ export type Quotation = QuoteInput & {
   id: string; token: string; version: number; status: 'draft' | 'sent' | 'accepted' | 'paid' | 'revoked';
   createdAt: string; updatedAt: string; sentAt?: string; viewedAt?: string; viewCount: number;
   acceptedAt?: string; acceptedName?: string; selectedPackage?: number; photo?: string;
+  // Legacy payment fields are retained for existing records and omitted from public props.
+  // Website checkout and webhook processing are retired; these fields enable no payment flow.
   paidAt?: string; stripeSessionId?: string; stripeEventId?: string;
 };
 export { quoteTotals, money } from '@/lib/quote-math';

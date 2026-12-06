@@ -8,5 +8,5 @@ export default async function QuotationPage({ params }: { params: { token: strin
   const quote = await publicQuotation(params.token);
   if (!quote) notFound();
   const { customerEmail: _email, customerId: _customerId, photo: _photo, stripeSessionId: _session, stripeEventId: _event, ...publicQuote } = quote;
-  return <CustomerQuotation quote={publicQuote} hasPhoto={Boolean(quote.photo)} paymentsReady={Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET)} />;
+  return <CustomerQuotation quote={publicQuote} hasPhoto={Boolean(quote.photo)} />;
 }
